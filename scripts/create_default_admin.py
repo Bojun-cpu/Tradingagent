@@ -1,251 +1,293 @@
 #!/usr/bin/env python3
-"""
-创建默认管理员用户
+"""Create the default administrator user.
 
-功能：
-- 创建默认管理员用户（admin/admin123）
-- 如果用户已存在，可选择覆盖或跳过
+Docker usage:
+    docker compose exec backend python scripts/create_default_admin.py
 
-使用方法：
-    python scripts/create_default_admin.py
-    python scripts/create_default_admin.py --overwrite
-    python scripts/create_default_admin.py --username myuser --password mypass123
+The script intentionally reads MongoDB connection settings from environment
+variables first, because Docker Compose injects the correct service names at
+runtime.
 """
 
+from __future__ import annotations
+
+import argparse
+import os
 import sys
-import hashlib
 from datetime import datetime
 from pathlib import Path
-import argparse
-
-# 添加项目根目录到路径
-project_root = Path(__file__).parent.parent
-sys.path.insert(0, str(project_root))
+from typing import Any
+from urllib.parse import quote_plus, urlparse
 
 from pymongo import MongoClient
 
 
-# 配置
-MONGO_URI = "mongodb://admin:tradingagents123@localhost:27017/tradingagentscn?authSource=admin"
-DB_NAME = "tradingagentscn"
+project_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(project_root))
+
+from app.core.config import settings  # noqa: E402
+from app.services.user_service import UserService  # noqa: E402
 
 
-def hash_password(password: str) -> str:
-    """使用 SHA256 哈希密码（与系统一致）"""
-    return hashlib.sha256(password.encode()).hexdigest()
+DEFAULT_USERNAME = "admin"
+DEFAULT_PASSWORD = "admin123"
+DEFAULT_EMAIL = "admin@tradingagents.cn"
+DEFAULT_DB_NAME = "tradingagentscn"
+DOCKER_MONGO_URI = (
+    "mongodb://admin:tradingagents123@mongodb:27017/"
+    "tradingagentscn?authSource=admin"
+)
 
 
-def connect_mongodb() -> MongoClient:
-    """连接到 MongoDB"""
-    print(f"🔌 连接到 MongoDB...")
-    
+def env(name: str, default: str = "") -> str:
+    return os.getenv(name, default).strip()
+
+
+def setting(name: str, default: str = "") -> str:
+    value = getattr(settings, name, default)
+    return str(value).strip() if value is not None else default
+
+
+def env_is_true(name: str) -> bool:
+    return env(name).lower() in {"1", "true", "yes", "on"}
+
+
+def is_docker() -> bool:
+    return env_is_true("DOCKER_CONTAINER") or Path("/.dockerenv").exists()
+
+
+def database_from_uri(uri: str) -> str:
     try:
-        client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
-        # 测试连接
-        client.admin.command('ping')
-        print(f"✅ MongoDB 连接成功")
-        return client
-    
-    except Exception as e:
-        print(f"❌ 错误: MongoDB 连接失败: {e}")
-        print(f"   请确保 MongoDB 容器正在运行")
-        print(f"   运行: docker ps | grep mongodb")
+        parsed = urlparse(uri)
+    except ValueError:
+        return ""
+
+    path = parsed.path.lstrip("/")
+    if not path:
+        return ""
+    return path.split("/", 1)[0]
+
+
+def get_database_name(uri: str = "") -> str:
+    return (
+        env("MONGODB_DATABASE")
+        or env("MONGODB_DATABASE_NAME")
+        or env("MONGO_DB")
+        or database_from_uri(uri)
+        or setting("MONGODB_DATABASE")
+        or setting("MONGODB_DATABASE_NAME")
+        or setting("MONGO_DB")
+        or DEFAULT_DB_NAME
+    )
+
+
+def build_mongo_uri() -> str:
+    explicit_uri = (
+        env("MONGODB_CONNECTION_STRING")
+        or env("MONGODB_URL")
+        or env("MONGO_URI")
+        or setting("MONGODB_CONNECTION_STRING")
+        or setting("MONGODB_URL")
+    )
+    if explicit_uri:
+        return explicit_uri
+
+    if is_docker():
+        return DOCKER_MONGO_URI
+
+    host = env("MONGODB_HOST") or setting("MONGODB_HOST", "localhost")
+    port = env("MONGODB_PORT") or setting("MONGODB_PORT", "27017")
+    username = env("MONGODB_USERNAME") or setting("MONGODB_USERNAME")
+    password = env("MONGODB_PASSWORD") or setting("MONGODB_PASSWORD")
+    database = get_database_name()
+    auth_source = env("MONGODB_AUTH_SOURCE") or setting("MONGODB_AUTH_SOURCE", "admin")
+
+    if username and password:
+        user = quote_plus(username)
+        pwd = quote_plus(password)
+        return f"mongodb://{user}:{pwd}@{host}:{port}/{database}?authSource={auth_source}"
+
+    return f"mongodb://{host}:{port}/{database}"
+
+
+def mask_uri(uri: str) -> str:
+    try:
+        parsed = urlparse(uri)
+    except ValueError:
+        return uri
+
+    if "@" not in parsed.netloc:
+        return uri
+
+    credentials, host = parsed.netloc.rsplit("@", 1)
+    username = credentials.split(":", 1)[0]
+    return uri.replace(f"{credentials}@{host}", f"{username}:***@{host}", 1)
+
+
+def connect_mongodb() -> tuple[MongoClient, Any, str, str]:
+    mongo_uri = build_mongo_uri()
+    db_name = get_database_name(mongo_uri)
+
+    print(f"Connecting to MongoDB: {mask_uri(mongo_uri)}")
+    print(f"Using database: {db_name}")
+
+    try:
+        client = MongoClient(mongo_uri, serverSelectionTimeoutMS=5000)
+        client.admin.command("ping")
+        print("MongoDB connection successful")
+        return client, client[db_name], mongo_uri, db_name
+    except Exception as exc:
+        print(f"ERROR: MongoDB connection failed: {exc}")
+        print("Check the Docker backend environment variables and MongoDB service health.")
         sys.exit(1)
 
 
-def create_admin_user(
-    db: any,
-    username: str,
-    password: str,
-    email: str,
-    overwrite: bool = False
-) -> bool:
-    """创建管理员用户"""
-    users_collection = db.users
-    
-    # 检查用户是否已存在
-    existing_user = users_collection.find_one({"username": username})
-    
-    if existing_user:
-        if not overwrite:
-            print(f"⚠️  用户 '{username}' 已存在")
-            print(f"   如需覆盖，请使用 --overwrite 参数")
-            return False
-        else:
-            print(f"⚠️  用户 '{username}' 已存在，将覆盖")
-            users_collection.delete_one({"username": username})
-    
-    # 创建用户文档
-    user_doc = {
+def admin_document(username: str, password: str, email: str) -> dict[str, Any]:
+    now = datetime.utcnow()
+    return {
         "username": username,
         "email": email,
-        "hashed_password": hash_password(password),
+        "hashed_password": UserService.hash_password(password),
         "is_active": True,
         "is_verified": True,
         "is_admin": True,
-        "created_at": datetime.utcnow(),
-        "updated_at": datetime.utcnow(),
+        "created_at": now,
+        "updated_at": now,
         "last_login": None,
         "preferences": {
-            "default_market": "A股",
-            "default_depth": "深度",
+            "default_market": "A-share",
+            "default_depth": "3",
+            "default_analysts": ["market", "fundamentals"],
+            "auto_refresh": True,
+            "refresh_interval": 30,
             "ui_theme": "light",
+            "sidebar_width": 240,
             "language": "zh-CN",
             "notifications_enabled": True,
-            "email_notifications": False
+            "email_notifications": False,
+            "desktop_notifications": True,
+            "analysis_complete_notification": True,
+            "system_maintenance_notification": True,
         },
         "daily_quota": 10000,
         "concurrent_limit": 10,
         "total_analyses": 0,
         "successful_analyses": 0,
         "failed_analyses": 0,
-        "favorite_stocks": []
+        "favorite_stocks": [],
     }
-    
-    users_collection.insert_one(user_doc)
-    
-    print(f"✅ 管理员用户创建成功")
-    print(f"   用户名: {username}")
-    print(f"   密码: {password}")
-    print(f"   邮箱: {email}")
-    print(f"   角色: 管理员")
-    print(f"   配额: {user_doc['daily_quota']} 次/天")
-    print(f"   并发: {user_doc['concurrent_limit']} 个")
-    
-    return True
 
 
-def list_users(db: any):
-    """列出所有用户"""
-    users_collection = db.users
-    users = list(users_collection.find({}, {
-        "username": 1,
-        "email": 1,
-        "is_admin": 1,
-        "is_active": 1,
-        "created_at": 1
-    }))
-    
+def create_or_report_admin(db: Any, username: str, password: str, email: str) -> bool:
+    users = db.users
+    existing_user = users.find_one({"username": username})
+    expected_hash = UserService.hash_password(password)
+
+    if not existing_user:
+        users.insert_one(admin_document(username, password, email))
+        print(f"Created admin user: {username}")
+        print(f"Email: {email}")
+        print(f"Password: {password}")
+        return True
+
+    print(f"Admin user already exists: {username}")
+
+    stored_hash = existing_user.get("hashed_password", "")
+    if stored_hash == expected_hash:
+        users.update_one(
+            {"_id": existing_user["_id"]},
+            {
+                "$set": {
+                    "email": existing_user.get("email") or email,
+                    "is_active": True,
+                    "is_verified": True,
+                    "is_admin": True,
+                    "updated_at": datetime.utcnow(),
+                }
+            },
+        )
+        print("Existing admin password already matches the requested password.")
+        return True
+
+    if env_is_true("RESET_ADMIN_PASSWORD"):
+        users.update_one(
+            {"_id": existing_user["_id"]},
+            {
+                "$set": {
+                    "hashed_password": expected_hash,
+                    "email": existing_user.get("email") or email,
+                    "is_active": True,
+                    "is_verified": True,
+                    "is_admin": True,
+                    "updated_at": datetime.utcnow(),
+                }
+            },
+        )
+        print("RESET_ADMIN_PASSWORD=true; admin password has been reset.")
+        print(f"Password: {password}")
+        return True
+
+    print(
+        "Existing admin password does not match admin123. "
+        "Not resetting it automatically."
+    )
+    print(
+        "Run with RESET_ADMIN_PASSWORD=true if you explicitly want to reset "
+        "the admin password."
+    )
+    return False
+
+
+def list_users(db: Any) -> None:
+    users = list(
+        db.users.find(
+            {},
+            {
+                "username": 1,
+                "email": 1,
+                "is_admin": 1,
+                "is_active": 1,
+                "created_at": 1,
+            },
+        ).sort("username", 1)
+    )
+
     if not users:
-        print("📋 当前没有用户")
+        print("No users found.")
         return
-    
-    print(f"📋 当前用户列表 ({len(users)} 个):")
-    print(f"{'用户名':<15} {'邮箱':<30} {'角色':<10} {'状态':<10} {'创建时间'}")
-    print("-" * 90)
-    
+
+    print(f"Users ({len(users)}):")
     for user in users:
-        username = user.get("username", "N/A")
-        email = user.get("email", "N/A")
-        role = "管理员" if user.get("is_admin", False) else "普通用户"
-        status = "激活" if user.get("is_active", True) else "禁用"
-        created_at = user.get("created_at", "N/A")
-        if isinstance(created_at, datetime):
-            created_at = created_at.strftime("%Y-%m-%d %H:%M")
-        
-        print(f"{username:<15} {email:<30} {role:<10} {status:<10} {created_at}")
+        role = "admin" if user.get("is_admin") else "user"
+        status = "active" if user.get("is_active", True) else "inactive"
+        print(f"- {user.get('username')} <{user.get('email')}> {role} {status}")
 
 
-def main():
-    """主函数"""
-    parser = argparse.ArgumentParser(
-        description="创建默认管理员用户",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-示例:
-  # 创建默认管理员（admin/admin123）
-  python scripts/create_default_admin.py
-  
-  # 覆盖已存在的用户
-  python scripts/create_default_admin.py --overwrite
-  
-  # 创建自定义管理员
-  python scripts/create_default_admin.py --username myuser --password mypass123 --email myuser@example.com
-  
-  # 列出所有用户
-  python scripts/create_default_admin.py --list
-        """
-    )
-    
-    parser.add_argument(
-        "--username",
-        default="admin",
-        help="用户名（默认: admin）"
-    )
-    parser.add_argument(
-        "--password",
-        default="admin123",
-        help="密码（默认: admin123）"
-    )
-    parser.add_argument(
-        "--email",
-        help="邮箱（默认: <username>@tradingagents.cn）"
-    )
-    parser.add_argument(
-        "--overwrite",
-        action="store_true",
-        help="覆盖已存在的用户"
-    )
-    parser.add_argument(
-        "--list",
-        action="store_true",
-        help="列出所有用户"
-    )
-    
-    args = parser.parse_args()
-    
-    # 设置默认邮箱
-    if not args.email:
-        args.email = f"{args.username}@tradingagents.cn"
-    
-    print("=" * 80)
-    print("👤 创建默认管理员用户")
-    print("=" * 80)
-    print()
-    
-    # 连接数据库
-    client = connect_mongodb()
-    db = client[DB_NAME]
-    
-    # 列出用户
-    if args.list:
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Create the default admin user.")
+    parser.add_argument("--username", default=DEFAULT_USERNAME)
+    parser.add_argument("--password", default=DEFAULT_PASSWORD)
+    parser.add_argument("--email", default=DEFAULT_EMAIL)
+    parser.add_argument("--list", action="store_true", help="List users and exit")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    client, db, _, _ = connect_mongodb()
+
+    try:
+        if args.list:
+            list_users(db)
+            return 0
+
+        success = create_or_report_admin(db, args.username, args.password, args.email)
         print()
         list_users(db)
+        return 0 if success else 2
+    finally:
         client.close()
-        return
-    
-    # 创建用户
-    print()
-    success = create_admin_user(
-        db,
-        args.username,
-        args.password,
-        args.email,
-        args.overwrite
-    )
-    
-    # 列出所有用户
-    print()
-    list_users(db)
-    
-    # 关闭连接
-    client.close()
-    
-    if success:
-        print()
-        print("=" * 80)
-        print("✅ 操作完成！")
-        print("=" * 80)
-        print()
-        print("🔐 登录信息:")
-        print(f"   用户名: {args.username}")
-        print(f"   密码: {args.password}")
-        print()
-        print("📝 后续步骤:")
-        print("   1. 访问前端并使用上述账号登录")
-        print("   2. 建议登录后立即修改密码")
 
 
 if __name__ == "__main__":
-    main()
-
+    raise SystemExit(main())

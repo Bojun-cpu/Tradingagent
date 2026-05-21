@@ -62,6 +62,24 @@ class GraphSetup:
         self.config = config or {}
         self.react_llm = react_llm
 
+    def _normalize_selected_analysts(self, selected_analysts):
+        valid = {"market", "social", "news", "fundamentals"}
+        normalized = []
+        for raw in selected_analysts or []:
+            analyst = str(raw).strip().lower()
+            if analyst == "fundamental":
+                analyst = "fundamentals"
+            if analyst not in valid:
+                logger.warning("Skipping unknown analyst type: %s", raw)
+                continue
+            if analyst == "social" and not self.config.get("include_sentiment", True):
+                continue
+            if analyst not in normalized:
+                normalized.append(analyst)
+        if not normalized:
+            normalized = ["market"]
+        return normalized
+
     def setup_graph(
         self, selected_analysts=["market", "social", "news", "fundamentals"]
     ):
@@ -74,6 +92,9 @@ class GraphSetup:
                 - "news": News analyst
                 - "fundamentals": Fundamentals analyst
         """
+        selected_analysts = self._normalize_selected_analysts(selected_analysts)
+        include_risk = bool(self.config.get("include_risk", True))
+
         if len(selected_analysts) == 0:
             raise ValueError("Trading Agents Graph Setup Error: no analysts selected!")
 
@@ -163,12 +184,13 @@ class GraphSetup:
         trader_node = create_trader(self.quick_thinking_llm, self.trader_memory)
 
         # Create risk analysis nodes
-        risky_analyst = create_risky_debator(self.quick_thinking_llm)
-        neutral_analyst = create_neutral_debator(self.quick_thinking_llm)
-        safe_analyst = create_safe_debator(self.quick_thinking_llm)
-        risk_manager_node = create_risk_manager(
-            self.deep_thinking_llm, self.risk_manager_memory
-        )
+        if include_risk:
+            risky_analyst = create_risky_debator(self.quick_thinking_llm)
+            neutral_analyst = create_neutral_debator(self.quick_thinking_llm)
+            safe_analyst = create_safe_debator(self.quick_thinking_llm)
+            risk_manager_node = create_risk_manager(
+                self.deep_thinking_llm, self.risk_manager_memory
+            )
 
         # Create workflow
         workflow = StateGraph(AgentState)
@@ -186,10 +208,11 @@ class GraphSetup:
         workflow.add_node("Bear Researcher", bear_researcher_node)
         workflow.add_node("Research Manager", research_manager_node)
         workflow.add_node("Trader", trader_node)
-        workflow.add_node("Risky Analyst", risky_analyst)
-        workflow.add_node("Neutral Analyst", neutral_analyst)
-        workflow.add_node("Safe Analyst", safe_analyst)
-        workflow.add_node("Risk Judge", risk_manager_node)
+        if include_risk:
+            workflow.add_node("Risky Analyst", risky_analyst)
+            workflow.add_node("Neutral Analyst", neutral_analyst)
+            workflow.add_node("Safe Analyst", safe_analyst)
+            workflow.add_node("Risk Judge", risk_manager_node)
 
         # Define edges
         # Start with the first analyst
@@ -235,33 +258,35 @@ class GraphSetup:
             },
         )
         workflow.add_edge("Research Manager", "Trader")
-        workflow.add_edge("Trader", "Risky Analyst")
-        workflow.add_conditional_edges(
-            "Risky Analyst",
-            self.conditional_logic.should_continue_risk_analysis,
-            {
-                "Safe Analyst": "Safe Analyst",
-                "Risk Judge": "Risk Judge",
-            },
-        )
-        workflow.add_conditional_edges(
-            "Safe Analyst",
-            self.conditional_logic.should_continue_risk_analysis,
-            {
-                "Neutral Analyst": "Neutral Analyst",
-                "Risk Judge": "Risk Judge",
-            },
-        )
-        workflow.add_conditional_edges(
-            "Neutral Analyst",
-            self.conditional_logic.should_continue_risk_analysis,
-            {
-                "Risky Analyst": "Risky Analyst",
-                "Risk Judge": "Risk Judge",
-            },
-        )
-
-        workflow.add_edge("Risk Judge", END)
+        if include_risk:
+            workflow.add_edge("Trader", "Risky Analyst")
+            workflow.add_conditional_edges(
+                "Risky Analyst",
+                self.conditional_logic.should_continue_risk_analysis,
+                {
+                    "Safe Analyst": "Safe Analyst",
+                    "Risk Judge": "Risk Judge",
+                },
+            )
+            workflow.add_conditional_edges(
+                "Safe Analyst",
+                self.conditional_logic.should_continue_risk_analysis,
+                {
+                    "Neutral Analyst": "Neutral Analyst",
+                    "Risk Judge": "Risk Judge",
+                },
+            )
+            workflow.add_conditional_edges(
+                "Neutral Analyst",
+                self.conditional_logic.should_continue_risk_analysis,
+                {
+                    "Risky Analyst": "Risky Analyst",
+                    "Risk Judge": "Risk Judge",
+                },
+            )
+            workflow.add_edge("Risk Judge", END)
+        else:
+            workflow.add_edge("Trader", END)
 
         # Compile and return
         return workflow.compile()

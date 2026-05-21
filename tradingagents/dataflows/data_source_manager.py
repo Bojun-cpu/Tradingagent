@@ -88,6 +88,62 @@ class DataSourceManager:
         from tradingagents.config.runtime_settings import use_app_cache_enabled
         return use_app_cache_enabled()
 
+    def _get_bool_env(self, key: str, default: bool = False) -> bool:
+        value = os.getenv(key)
+        if value is None:
+            return default
+        return value.strip().lower() in {"true", "1", "yes", "on"}
+
+    def _is_valid_api_key(self, value: Optional[str]) -> bool:
+        if not value:
+            return False
+        value = value.strip()
+        if not value or len(value) <= 10:
+            return False
+        lowered = value.lower()
+        if lowered.startswith(("your_", "your-")):
+            return False
+        if lowered.endswith(("_here", "-here")):
+            return False
+        if "..." in value:
+            return False
+        return True
+
+    def _is_tushare_enabled(self, datasource_configs: Optional[dict] = None) -> bool:
+        if not self._get_bool_env("TUSHARE_ENABLED", False):
+            return False
+
+        db_token = ""
+        if datasource_configs:
+            db_token = datasource_configs.get("tushare", {}).get("api_key", "")
+
+        return self._is_valid_api_key(db_token) or self._is_valid_api_key(os.getenv("TUSHARE_TOKEN"))
+
+    def _is_akshare_enabled(self) -> bool:
+        return self._get_bool_env("AKSHARE_ENABLED", True)
+
+    def _sanitize_source_order(self, sources: List[ChinaDataSource]) -> List[ChinaDataSource]:
+        sanitized = []
+        seen = set()
+
+        for source in sources:
+            if source == ChinaDataSource.TUSHARE and not self._is_tushare_enabled():
+                continue
+            if source == ChinaDataSource.AKSHARE and not self._is_akshare_enabled():
+                continue
+            if source not in seen:
+                sanitized.append(source)
+                seen.add(source)
+
+        if (
+            self._is_akshare_enabled()
+            and ChinaDataSource.AKSHARE in self.available_sources
+            and ChinaDataSource.AKSHARE not in seen
+        ):
+            sanitized.insert(0, ChinaDataSource.AKSHARE)
+
+        return sanitized
+
     def _get_data_source_priority_order(self, symbol: Optional[str] = None) -> List[ChinaDataSource]:
         """
         从数据库获取数据源优先级顺序（用于降级）
@@ -144,6 +200,9 @@ class DataSourceManager:
                 result = []
                 for ds in enabled_sources:
                     ds_type = ds.get('type', '').lower()
+                    if ds_type == DataSourceCode.TUSHARE and not self._is_tushare_enabled():
+                        continue
+
                     if ds_type in source_mapping:
                         source = source_mapping[ds_type]
                         # 排除 MongoDB（MongoDB 是最高优先级，不参与降级）
@@ -152,7 +211,7 @@ class DataSourceManager:
 
                 if result:
                     logger.info(f"✅ [数据源优先级] 市场={market_category or '全部'}, 从数据库读取: {[s.value for s in result]}")
-                    return result
+                    return self._sanitize_source_order(result)
                 else:
                     logger.warning(f"⚠️ [数据源优先级] 市场={market_category or '全部'}, 数据库配置中没有可用的数据源，使用默认顺序")
             else:
@@ -168,7 +227,7 @@ class DataSourceManager:
             ChinaDataSource.BAOSTOCK,
         ]
         # 只返回可用的数据源
-        return [s for s in default_order if s in self.available_sources]
+        return self._sanitize_source_order([s for s in default_order if s in self.available_sources])
 
     def _identify_market_category(self, symbol: Optional[str]) -> Optional[str]:
         """
@@ -210,7 +269,11 @@ class DataSourceManager:
             return ChinaDataSource.MONGODB
 
         # 从环境变量获取，默认使用AKShare作为第一优先级数据源
-        env_source = os.getenv('DEFAULT_CHINA_DATA_SOURCE', DataSourceCode.AKSHARE).lower()
+        env_source = (
+            os.getenv('CHINA_STOCK_DATA_SOURCE')
+            or os.getenv('DEFAULT_CHINA_DATA_SOURCE')
+            or DataSourceCode.AKSHARE
+        ).lower()
 
         # 映射到枚举（使用统一编码）
         source_mapping = {
@@ -219,7 +282,10 @@ class DataSourceManager:
             DataSourceCode.BAOSTOCK: ChinaDataSource.BAOSTOCK,
         }
 
-        return source_mapping.get(env_source, ChinaDataSource.AKSHARE)
+        selected = source_mapping.get(env_source, ChinaDataSource.AKSHARE)
+        if selected == ChinaDataSource.TUSHARE and not self._is_tushare_enabled():
+            return ChinaDataSource.AKSHARE
+        return selected
 
     # ==================== Tushare数据接口 ====================
 
@@ -438,13 +504,22 @@ class DataSourceManager:
             else:
                 logger.warning("⚠️ [数据源配置] 数据库中没有数据源配置，将检查所有已安装的数据源")
                 # 如果数据库中没有配置，默认所有数据源都启用
-                enabled_sources_in_db = {'mongodb', 'tushare', 'akshare', 'baostock'}
+                enabled_sources_in_db = {'mongodb', 'akshare', 'baostock'}
+                if self._is_tushare_enabled():
+                    enabled_sources_in_db.add('tushare')
         except Exception as e:
             logger.warning(f"⚠️ [数据源配置] 从数据库读取失败: {e}，将检查所有已安装的数据源")
             # 如果读取失败，默认所有数据源都启用
-            enabled_sources_in_db = {'mongodb', 'tushare', 'akshare', 'baostock'}
+            enabled_sources_in_db = {'mongodb', 'akshare', 'baostock'}
+            if self._is_tushare_enabled():
+                enabled_sources_in_db.add('tushare')
 
         # 检查MongoDB（最高优先级）
+        if self._is_akshare_enabled():
+            enabled_sources_in_db.add('akshare')
+        if not self._is_tushare_enabled():
+            enabled_sources_in_db.discard('tushare')
+
         if self.use_mongodb_cache and 'mongodb' in enabled_sources_in_db:
             try:
                 from tradingagents.dataflows.cache.mongodb_cache_adapter import get_mongodb_cache_adapter
@@ -463,12 +538,12 @@ class DataSourceManager:
         datasource_configs = self._get_datasource_configs_from_db()
 
         # 检查Tushare
-        if 'tushare' in enabled_sources_in_db:
+        if 'tushare' in enabled_sources_in_db and self._is_tushare_enabled(datasource_configs):
             try:
                 import tushare as ts
                 # 优先从数据库配置读取 API Key，其次从环境变量读取
                 token = datasource_configs.get('tushare', {}).get('api_key') or os.getenv('TUSHARE_TOKEN')
-                if token:
+                if self._is_valid_api_key(token):
                     available.append(ChinaDataSource.TUSHARE)
                     source = "数据库配置" if datasource_configs.get('tushare', {}).get('api_key') else "环境变量"
                     logger.info(f"✅ Tushare数据源可用且已启用 (API Key来源: {source})")

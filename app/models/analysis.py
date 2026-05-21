@@ -4,7 +4,7 @@
 
 from datetime import datetime
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, Field, ConfigDict, field_serializer
+from pydantic import BaseModel, Field, ConfigDict, field_serializer, model_validator
 from enum import Enum
 from bson import ObjectId
 from .user import PyObjectId
@@ -49,8 +49,41 @@ class AnalysisParameters(BaseModel):
     include_risk: bool = True
     language: str = "zh-CN"
     # 模型配置
-    quick_analysis_model: Optional[str] = "qwen-turbo"
-    deep_analysis_model: Optional[str] = "qwen-max"
+    quick_analysis_model: Optional[str] = "deepseek-chat"
+    deep_analysis_model: Optional[str] = "deepseek-chat"
+    data_source: Optional[str] = "akshare"
+    llm_provider: Optional[str] = None
+    quick_model: Optional[str] = None
+    deep_model: Optional[str] = None
+    enable_sentiment: Optional[bool] = None
+    enable_risk: Optional[bool] = None
+
+    @model_validator(mode="after")
+    def normalize_aliases(self):
+        if self.quick_model:
+            self.quick_analysis_model = self.quick_model
+        elif self.quick_analysis_model:
+            self.quick_model = self.quick_analysis_model
+
+        if self.deep_model:
+            self.deep_analysis_model = self.deep_model
+        elif self.deep_analysis_model:
+            self.deep_model = self.deep_analysis_model
+
+        if self.enable_sentiment is not None:
+            self.include_sentiment = self.enable_sentiment
+        else:
+            self.enable_sentiment = self.include_sentiment
+
+        if self.enable_risk is not None:
+            self.include_risk = self.enable_risk
+        else:
+            self.enable_risk = self.include_risk
+
+        if self.data_source:
+            self.data_source = self.data_source.lower()
+
+        return self
 
 
 class AnalysisResult(BaseModel):

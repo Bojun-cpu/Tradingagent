@@ -227,7 +227,7 @@ class UnifiedConfigManager:
         """获取默认模型（向后兼容）"""
         settings = self.get_system_settings()
         # 优先返回快速分析模型，保持向后兼容
-        return settings.get("quick_analysis_model", settings.get("default_model", "qwen-turbo"))
+        return settings.get("quick_analysis_model", settings.get("default_model", "deepseek-chat"))
 
     def set_default_model(self, model_name: str) -> bool:
         """设置默认模型（向后兼容）"""
@@ -239,13 +239,13 @@ class UnifiedConfigManager:
         """获取快速分析模型"""
         settings = self.get_system_settings()
         # 优先读取新字段名，如果不存在则读取旧字段名（向后兼容）
-        return settings.get("quick_analysis_model") or settings.get("quick_think_llm", "qwen-turbo")
+        return settings.get("quick_analysis_model") or settings.get("quick_think_llm", "deepseek-chat")
 
     def get_deep_analysis_model(self) -> str:
         """获取深度分析模型"""
         settings = self.get_system_settings()
         # 优先读取新字段名，如果不存在则读取旧字段名（向后兼容）
-        return settings.get("deep_analysis_model") or settings.get("deep_think_llm", "qwen-max")
+        return settings.get("deep_analysis_model") or settings.get("deep_think_llm", "deepseek-chat")
 
     def set_analysis_models(self, quick_model: str, deep_model: str) -> bool:
         """设置分析模型"""
@@ -295,6 +295,15 @@ class UnifiedConfigManager:
         # 🔥 回退到硬编码配置（兼容性）
         settings = self.get_system_settings()
         data_sources = []
+        tushare_token = (settings.get("tushare_token") or os.getenv("TUSHARE_TOKEN") or "").strip()
+        tushare_enabled = os.getenv("TUSHARE_ENABLED", "false").strip().lower() in {"true", "1", "yes", "on"}
+        valid_tushare_token = (
+            bool(tushare_token)
+            and len(tushare_token) > 10
+            and not tushare_token.lower().startswith(("your_", "your-"))
+            and not tushare_token.lower().endswith(("_here", "-here"))
+            and "..." not in tushare_token
+        )
 
         # AKShare (默认启用)
         akshare_config = DataSourceConfig(
@@ -302,20 +311,20 @@ class UnifiedConfigManager:
             type=DataSourceType.AKSHARE,
             endpoint="https://akshare.akfamily.xyz",
             enabled=True,
-            priority=1,
+            priority=100,
             description="AKShare开源金融数据接口"
         )
         data_sources.append(akshare_config)
 
         # Tushare (如果有配置)
-        if settings.get("tushare_token"):
+        if tushare_enabled and valid_tushare_token:
             tushare_config = DataSourceConfig(
                 name="Tushare",
                 type=DataSourceType.TUSHARE,
-                api_key=settings.get("tushare_token"),
+                api_key=tushare_token,
                 endpoint="http://api.tushare.pro",
                 enabled=True,
-                priority=2,
+                priority=10,
                 description="Tushare专业金融数据接口"
             )
             data_sources.append(tushare_config)
@@ -363,6 +372,15 @@ class UnifiedConfigManager:
         # 🔥 回退到硬编码配置（兼容性）
         settings = self.get_system_settings()
         data_sources = []
+        tushare_token = (settings.get("tushare_token") or os.getenv("TUSHARE_TOKEN") or "").strip()
+        tushare_enabled = os.getenv("TUSHARE_ENABLED", "false").strip().lower() in {"true", "1", "yes", "on"}
+        valid_tushare_token = (
+            bool(tushare_token)
+            and len(tushare_token) > 10
+            and not tushare_token.lower().startswith(("your_", "your-"))
+            and not tushare_token.lower().endswith(("_here", "-here"))
+            and "..." not in tushare_token
+        )
 
         # AKShare (默认启用)
         akshare_config = DataSourceConfig(
@@ -370,20 +388,20 @@ class UnifiedConfigManager:
             type=DataSourceType.AKSHARE,
             endpoint="https://akshare.akfamily.xyz",
             enabled=True,
-            priority=1,
+            priority=100,
             description="AKShare开源金融数据接口"
         )
         data_sources.append(akshare_config)
 
         # Tushare (如果有配置)
-        if settings.get("tushare_token"):
+        if tushare_enabled and valid_tushare_token:
             tushare_config = DataSourceConfig(
                 name="Tushare",
                 type=DataSourceType.TUSHARE,
-                api_key=settings.get("tushare_token"),
+                api_key=tushare_token,
                 endpoint="http://api.tushare.pro",
                 enabled=True,
-                priority=2,
+                priority=10,
                 description="Tushare专业金融数据接口"
             )
             data_sources.append(tushare_config)

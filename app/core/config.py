@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     MONGODB_USERNAME: str = Field(default="")
     MONGODB_PASSWORD: str = Field(default="")
     MONGODB_DATABASE: str = Field(default="tradingagentscn")
+    MONGODB_DATABASE_NAME: str = Field(default="")
+    MONGODB_CONNECTION_STRING: str = Field(default="")
+    MONGODB_URL: str = Field(default="")
     MONGODB_DATABASE_SCOPE: str = Field(default="auto")
     MONGODB_DATABASE_INSTANCE: str = Field(default="")
     ALLOW_SHARED_DB_IN_DEBUG: bool = Field(default=False)
@@ -50,6 +53,16 @@ class Settings(BaseSettings):
     @property
     def MONGO_URI(self) -> str:
         """构建MongoDB URI"""
+        explicit_uri = (
+            os.getenv("MONGODB_CONNECTION_STRING")
+            or os.getenv("MONGODB_URL")
+            or os.getenv("MONGO_URI")
+            or self.MONGODB_CONNECTION_STRING
+            or self.MONGODB_URL
+        )
+        if explicit_uri:
+            return explicit_uri
+
         if self.MONGODB_USERNAME and self.MONGODB_PASSWORD:
             return f"mongodb://{self.MONGODB_USERNAME}:{self.MONGODB_PASSWORD}@{self.MONGODB_HOST}:{self.MONGODB_PORT}/{self.MONGO_DB}?authSource={self.MONGODB_AUTH_SOURCE}"
         else:
@@ -58,6 +71,15 @@ class Settings(BaseSettings):
     @property
     def MONGO_DB(self) -> str:
         """获取数据库名称"""
+        explicit_db = (
+            os.getenv("MONGO_DB")
+            or os.getenv("MONGODB_DATABASE")
+            or os.getenv("MONGODB_DATABASE_NAME")
+            or self.MONGODB_DATABASE_NAME
+        )
+        if explicit_db:
+            return explicit_db
+
         scope = (self.MONGODB_DATABASE_SCOPE or "").strip().lower()
         if not scope or scope == "auto":
             scope = "major_instance" if self.DEBUG else "explicit"
@@ -232,8 +254,11 @@ class Settings(BaseSettings):
     )
 
     # Tushare基础配置
+    DEFAULT_CHINA_DATA_SOURCE: str = Field(default="akshare")
+    CHINA_STOCK_DATA_SOURCE: str = Field(default="akshare")
+    AKSHARE_ENABLED: bool = Field(default=True, description="启用AKShare数据源")
     TUSHARE_TOKEN: str = Field(default="", description="Tushare API Token")
-    TUSHARE_ENABLED: bool = Field(default=True, description="启用Tushare数据源")
+    TUSHARE_ENABLED: bool = Field(default=False, description="启用Tushare数据源")
     TUSHARE_TIER: str = Field(default="standard", description="Tushare积分等级 (free/basic/standard/premium/vip)")
     TUSHARE_RATE_LIMIT_SAFETY_MARGIN: float = Field(default=0.8, ge=0.1, le=1.0, description="速率限制安全边际")
 

@@ -1485,8 +1485,8 @@ const loadSystemSettings = async () => {
     ])
     // 确保有默认值
     systemSettings.value = {
-      quick_analysis_model: 'qwen-turbo',
-      deep_analysis_model: 'qwen-max',
+      quick_analysis_model: 'deepseek-chat',
+      deep_analysis_model: 'deepseek-chat',
       default_analysis_timeout: 300,
       enable_cache: true,
       cache_ttl: 3600,

@@ -1,0 +1,704 @@
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | app.middleware.request_id | 请求开始 - trace_id: d70aba95-1826-49e8-9311-84dfc688e743, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=d70aba95-1826-49e8-9311-84dfc688e743
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=d70aba95-1826-49e8-9311-84dfc688e743
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | app.middleware.request_id | 请求开始 - trace_id: df88795b-4ff1-4151-916b-92791fde1660, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=df88795b-4ff1-4151-916b-92791fde1660
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=df88795b-4ff1-4151-916b-92791fde1660
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.010s trace=d70aba95-1826-49e8-9311-84dfc688e743
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | app.middleware.request_id | 请求完成 - trace_id: d70aba95-1826-49e8-9311-84dfc688e743, 状态码: 200, 处理时间: 0.013s trace=d70aba95-1826-49e8-9311-84dfc688e743
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | uvicorn.access | 172.18.0.5:36430 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.010s trace=df88795b-4ff1-4151-916b-92791fde1660
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | app.middleware.request_id | 请求完成 - trace_id: df88795b-4ff1-4151-916b-92791fde1660, 状态码: 200, 处理时间: 0.012s trace=df88795b-4ff1-4151-916b-92791fde1660
+tradingagents-backend  | 2026-05-21 15:09:51 | INFO     | uvicorn.access | 172.18.0.5:36424 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:10:00,006 | INFO     | apscheduler.executors.default | Running job "实时行情同步（Tushare） (trigger: cron[month='*', day='*', day_of_week='1-5', hour='9-15', minute='*/5'], next run at: 2026-05-21 15:15:00 CST)" (scheduled at 2026-05-21 15:10:00+08:00)
+tradingagents-backend  | 2026-05-21 15:10:00 | INFO     | app.worker.tushare_sync_service | ⏸️ 当前不在交易时间，跳过实时行情同步（使用 force=True 可强制执行） trace=-
+tradingagents-backend  | 2026-05-21 15:10:00 | INFO     | app.worker.tushare_sync_service | ✅ Tushare行情同步完成: {'total_processed': 0, 'success_count': 0, 'error_count': 0, 'start_time': datetime.datetime(2026, 5, 21, 7, 10, 0, 10407), 'errors': [], 'stopped_by_rate_limit': False, 'skipped_non_trading_time': True, 'switched_to_akshare': False} trace=-
+tradingagents-backend  | 2026-05-21 15:10:00,013 | INFO     | apscheduler.executors.default | Job "实时行情同步（Tushare） (trigger: cron[month='*', day='*', day_of_week='1-5', hour='9-15', minute='*/5'], next run at: 2026-05-21 15:15:00 CST)" executed successfully
+tradingagents-backend  | 2026-05-21 15:10:04 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 629f5c7d-ebf8-479f-8b87-dbe202e393ed, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=629f5c7d-ebf8-479f-8b87-dbe202e393ed
+tradingagents-backend  | 2026-05-21 15:10:04 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=629f5c7d-ebf8-479f-8b87-dbe202e393ed
+tradingagents-backend  | 2026-05-21 15:10:04 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=629f5c7d-ebf8-479f-8b87-dbe202e393ed
+tradingagents-backend  | 2026-05-21 15:10:04 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 629f5c7d-ebf8-479f-8b87-dbe202e393ed, 状态码: 200, 处理时间: 0.004s trace=629f5c7d-ebf8-479f-8b87-dbe202e393ed
+tradingagents-backend  | 2026-05-21 15:10:04 | INFO     | uvicorn.access | 127.0.0.1:32800 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:10:32 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 4ab19b2f-c38d-4349-9666-7e0b23af5fa0, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=4ab19b2f-c38d-4349-9666-7e0b23af5fa0
+tradingagents-backend  | 2026-05-21 15:10:32 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=4ab19b2f-c38d-4349-9666-7e0b23af5fa0
+tradingagents-backend  | 2026-05-21 15:10:32 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=4ab19b2f-c38d-4349-9666-7e0b23af5fa0
+tradingagents-backend  | 2026-05-21 15:10:32 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 4ab19b2f-c38d-4349-9666-7e0b23af5fa0, 状态码: 200, 处理时间: 0.004s trace=4ab19b2f-c38d-4349-9666-7e0b23af5fa0
+tradingagents-backend  | 2026-05-21 15:10:32 | INFO     | uvicorn.access | 127.0.0.1:57938 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 9cfe32e9-b709-46a3-800f-5e4f4d3bc647, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=9cfe32e9-b709-46a3-800f-5e4f4d3bc647
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=9cfe32e9-b709-46a3-800f-5e4f4d3bc647
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 69175ee1-d4e7-4db0-8075-7ddefe010c40, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=69175ee1-d4e7-4db0-8075-7ddefe010c40
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=69175ee1-d4e7-4db0-8075-7ddefe010c40
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.005s trace=9cfe32e9-b709-46a3-800f-5e4f4d3bc647
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 9cfe32e9-b709-46a3-800f-5e4f4d3bc647, 状态码: 200, 处理时间: 0.007s trace=9cfe32e9-b709-46a3-800f-5e4f4d3bc647
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | uvicorn.access | 172.18.0.5:43622 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.006s trace=69175ee1-d4e7-4db0-8075-7ddefe010c40
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 69175ee1-d4e7-4db0-8075-7ddefe010c40, 状态码: 200, 处理时间: 0.007s trace=69175ee1-d4e7-4db0-8075-7ddefe010c40
+tradingagents-backend  | 2026-05-21 15:10:50 | INFO     | uvicorn.access | 172.18.0.5:43636 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:11:00 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 663e051b-d55e-46e4-918f-224933fe660e, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=663e051b-d55e-46e4-918f-224933fe660e
+tradingagents-backend  | 2026-05-21 15:11:00 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=663e051b-d55e-46e4-918f-224933fe660e
+tradingagents-backend  | 2026-05-21 15:11:00 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=663e051b-d55e-46e4-918f-224933fe660e
+tradingagents-backend  | 2026-05-21 15:11:00 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 663e051b-d55e-46e4-918f-224933fe660e, 状态码: 200, 处理时间: 0.004s trace=663e051b-d55e-46e4-918f-224933fe660e
+tradingagents-backend  | 2026-05-21 15:11:00 | INFO     | uvicorn.access | 127.0.0.1:51004 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:11:29 | INFO     | app.middleware.request_id | 请求开始 - trace_id: cc2b4aef-33bc-451a-bb23-55ded526005a, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=cc2b4aef-33bc-451a-bb23-55ded526005a
+tradingagents-backend  | 2026-05-21 15:11:29 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=cc2b4aef-33bc-451a-bb23-55ded526005a
+tradingagents-backend  | 2026-05-21 15:11:29 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.003s trace=cc2b4aef-33bc-451a-bb23-55ded526005a
+tradingagents-backend  | 2026-05-21 15:11:29 | INFO     | app.middleware.request_id | 请求完成 - trace_id: cc2b4aef-33bc-451a-bb23-55ded526005a, 状态码: 200, 处理时间: 0.006s trace=cc2b4aef-33bc-451a-bb23-55ded526005a
+tradingagents-backend  | 2026-05-21 15:11:29 | INFO     | uvicorn.access | 127.0.0.1:38410 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: d9658f49-945a-4cb6-bc15-7d4b73064d45, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=d9658f49-945a-4cb6-bc15-7d4b73064d45
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=d9658f49-945a-4cb6-bc15-7d4b73064d45
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 5fb40a72-e803-4a15-a065-dc0d422254c5, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=5fb40a72-e803-4a15-a065-dc0d422254c5
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=5fb40a72-e803-4a15-a065-dc0d422254c5
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.008s trace=d9658f49-945a-4cb6-bc15-7d4b73064d45
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: d9658f49-945a-4cb6-bc15-7d4b73064d45, 状态码: 200, 处理时间: 0.011s trace=d9658f49-945a-4cb6-bc15-7d4b73064d45
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | uvicorn.access | 172.18.0.5:54746 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.007s trace=5fb40a72-e803-4a15-a065-dc0d422254c5
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 5fb40a72-e803-4a15-a065-dc0d422254c5, 状态码: 200, 处理时间: 0.009s trace=5fb40a72-e803-4a15-a065-dc0d422254c5
+tradingagents-backend  | 2026-05-21 15:11:50 | INFO     | uvicorn.access | 172.18.0.5:54744 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:11:57 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 1e59a45f-b830-45dc-adfd-277e33921cf1, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=1e59a45f-b830-45dc-adfd-277e33921cf1
+tradingagents-backend  | 2026-05-21 15:11:57 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=1e59a45f-b830-45dc-adfd-277e33921cf1
+tradingagents-backend  | 2026-05-21 15:11:57 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=1e59a45f-b830-45dc-adfd-277e33921cf1
+tradingagents-backend  | 2026-05-21 15:11:57 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 1e59a45f-b830-45dc-adfd-277e33921cf1, 状态码: 200, 处理时间: 0.005s trace=1e59a45f-b830-45dc-adfd-277e33921cf1
+tradingagents-backend  | 2026-05-21 15:11:57 | INFO     | uvicorn.access | 127.0.0.1:53546 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:12:25 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 2fc05c67-6391-4ca3-8c7a-84555f027d22, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=2fc05c67-6391-4ca3-8c7a-84555f027d22
+tradingagents-backend  | 2026-05-21 15:12:25 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=2fc05c67-6391-4ca3-8c7a-84555f027d22
+tradingagents-backend  | 2026-05-21 15:12:25 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=2fc05c67-6391-4ca3-8c7a-84555f027d22
+tradingagents-backend  | 2026-05-21 15:12:25 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 2fc05c67-6391-4ca3-8c7a-84555f027d22, 状态码: 200, 处理时间: 0.005s trace=2fc05c67-6391-4ca3-8c7a-84555f027d22
+tradingagents-backend  | 2026-05-21 15:12:25 | INFO     | uvicorn.access | 127.0.0.1:36752 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: f11dc9a1-d781-4985-92e6-73c61a324a3f, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=f11dc9a1-d781-4985-92e6-73c61a324a3f
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=f11dc9a1-d781-4985-92e6-73c61a324a3f
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: ab087971-0ac1-4f74-b731-1795999719be, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=ab087971-0ac1-4f74-b731-1795999719be
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=ab087971-0ac1-4f74-b731-1795999719be
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.005s trace=f11dc9a1-d781-4985-92e6-73c61a324a3f
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: f11dc9a1-d781-4985-92e6-73c61a324a3f, 状态码: 200, 处理时间: 0.007s trace=f11dc9a1-d781-4985-92e6-73c61a324a3f
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | uvicorn.access | 172.18.0.5:40840 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.008s trace=ab087971-0ac1-4f74-b731-1795999719be
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: ab087971-0ac1-4f74-b731-1795999719be, 状态码: 200, 处理时间: 0.010s trace=ab087971-0ac1-4f74-b731-1795999719be
+tradingagents-backend  | 2026-05-21 15:12:50 | INFO     | uvicorn.access | 172.18.0.5:40848 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:12:54 | INFO     | app.middleware.request_id | 请求开始 - trace_id: b9884b63-0a2a-4091-861f-b2fa1af67b91, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=b9884b63-0a2a-4091-861f-b2fa1af67b91
+tradingagents-backend  | 2026-05-21 15:12:54 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=b9884b63-0a2a-4091-861f-b2fa1af67b91
+tradingagents-backend  | 2026-05-21 15:12:54 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.003s trace=b9884b63-0a2a-4091-861f-b2fa1af67b91
+tradingagents-backend  | 2026-05-21 15:12:54 | INFO     | app.middleware.request_id | 请求完成 - trace_id: b9884b63-0a2a-4091-861f-b2fa1af67b91, 状态码: 200, 处理时间: 0.005s trace=b9884b63-0a2a-4091-861f-b2fa1af67b91
+tradingagents-backend  | 2026-05-21 15:12:54 | INFO     | uvicorn.access | 127.0.0.1:54516 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:13:22 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 6923de54-086b-4dc1-a8c3-140ea85289a9, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=6923de54-086b-4dc1-a8c3-140ea85289a9
+tradingagents-backend  | 2026-05-21 15:13:22 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=6923de54-086b-4dc1-a8c3-140ea85289a9
+tradingagents-backend  | 2026-05-21 15:13:22 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.001s trace=6923de54-086b-4dc1-a8c3-140ea85289a9
+tradingagents-backend  | 2026-05-21 15:13:22 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 6923de54-086b-4dc1-a8c3-140ea85289a9, 状态码: 200, 处理时间: 0.003s trace=6923de54-086b-4dc1-a8c3-140ea85289a9
+tradingagents-backend  | 2026-05-21 15:13:22 | INFO     | uvicorn.access | 127.0.0.1:44040 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 7eaa9378-0b45-40ef-9866-c6e535a0a6f3, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=7eaa9378-0b45-40ef-9866-c6e535a0a6f3
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=7eaa9378-0b45-40ef-9866-c6e535a0a6f3
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=7eaa9378-0b45-40ef-9866-c6e535a0a6f3
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 7eaa9378-0b45-40ef-9866-c6e535a0a6f3, 状态码: 200, 处理时间: 0.005s trace=7eaa9378-0b45-40ef-9866-c6e535a0a6f3
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | uvicorn.access | 127.0.0.1:38910 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 8235e1d8-7b57-4fb9-986a-dcfcd71446b6, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=8235e1d8-7b57-4fb9-986a-dcfcd71446b6
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=8235e1d8-7b57-4fb9-986a-dcfcd71446b6
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 829fc88a-14d5-4671-8308-2322425d8a07, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=829fc88a-14d5-4671-8308-2322425d8a07
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=829fc88a-14d5-4671-8308-2322425d8a07
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.006s trace=8235e1d8-7b57-4fb9-986a-dcfcd71446b6
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 8235e1d8-7b57-4fb9-986a-dcfcd71446b6, 状态码: 200, 处理时间: 0.008s trace=8235e1d8-7b57-4fb9-986a-dcfcd71446b6
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | uvicorn.access | 172.18.0.5:51510 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.006s trace=829fc88a-14d5-4671-8308-2322425d8a07
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 829fc88a-14d5-4671-8308-2322425d8a07, 状态码: 200, 处理时间: 0.007s trace=829fc88a-14d5-4671-8308-2322425d8a07
+tradingagents-backend  | 2026-05-21 15:13:50 | INFO     | uvicorn.access | 172.18.0.5:51512 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:13:57,468 | INFO     | apscheduler.executors.default | Running job "实时行情入库服务 (trigger: interval[0:06:00], next run at: 2026-05-21 15:19:57 CST)" (scheduled at 2026-05-21 15:13:57.464527+08:00)
+tradingagents-backend  | 2026-05-21 15:13:57 | INFO     | app.services.quotes_ingestion_service | 📊 使用 AKShare eastmoney 接口获取实时行情 trace=-
+tradingagents-backend  | t for a moment:   1%|▏         | 1/69 [00:00<00:54,  1.24it/s]Please wait for a moment:   4%|▍         | 3/69 [00:01<00:25,  2.55it/s]Please wait for a moment:   6%|▌         | 4/69 [00:02<00:34,  1.87it/s]Please wait for a moment:   7%|▋         | 5/69 [00:02<00:39,  1.60it/s]Please wait for a moment:   9%|▊         | 6/69 [00:03<00:42,  1.47it/s]Please wait for a moment:  10%|█         | 7/69 [00:04<00:44,  1.39it/s]Please wait for a moment:  12%|█▏        | 8/69 [00:05<00:53,  1.13it/s]Please wait for a moment:  13%|█▎        | 9/69 [00:06<00:51,  1.16it/s]Please wait for a moment:  14%|█▍        | 10/69 [00:07<00:49,  1.19it/s]Please wait for a moment:  16%|█▌        | 11/69 [00:08<00:48,  1.20it/s]Please wait for a moment:  17%|█▋        | 12/69 [00:08<00:47,  1.21it/s]Please wait for a moment:  19%|█▉        | 13/69 [00:09<00:46,  1.21it/s]Please wait for a moment:  20%|██        | 14/69 [00:10<00:45,  1.22it/s]Please wait for a moment:  22%|██▏       | 15/69 [00:11<00:44,  1.22it/s]Please wait for a moment:  23%|██▎       | 16/69 [00:12<00:43,  1.22it/s]Please wait for a moment:  25%|██▍       | 17/69 [00:13<00:42,  1.23it/s]Please wait for a moment:  26%|██▌       | 18/69 [00:13<00:41,  1.23it/s]Please wait for a moment:  28%|██▊       | 19/69 [00:14<00:40,  1.23it/s]Please wait for a moment:  29%|██▉       | 20/69 [00:15<00:39,  1.23it/s]Please wait for a moment:  30%|███       | 21/69 [00:16<00:38,  1.23it/s]Please wait for a moment:  32%|███▏      | 22/69 [00:17<00:38,  1.23it/s]Please wait for a moment:  33%|███▎      | 23/69 [00:17<00:37,  1.23it/s]Please wait for a moment:  35%|███▍      | 24/69 [00:18<00:36,  1.23it/s]Please wait for a moment:  36%|███▌      | 25/69 [00:19<00:35,  1.23it/s]Please wait for a moment:  38%|███▊      | 26/69 [00:20<00:34,  1.23it/s]Please wait for a moment:  39%|███▉      | 27/69 [00:21<00:34,  1.23it/s]Please wait for a moment:  41%|████      | 28/69 [00:21<00:33,  1.23it/s]Please wait for a moment:  42%|████▏     | 29/69 [00:22<00:32,  1.23it/s]Please wait for a moment:  43%|████▎     | 30/69 [00:23<00:31,  1.23it/s]Please wait for a moment:  45%|████▍     | 31/69 [00:24<00:30,  1.23it/s]Please wait for a moment:  46%|████▋     | 32/69 [00:25<00:29,  1.23it/s]Please wait for a moment:  48%|████▊     | 33/69 [00:26<00:29,  1.24it/s]Please wait for a moment:  49%|████▉     | 34/69 [00:26<00:28,  1.24it/s]Please wait for a moment:  51%|█████     | 35/69 [00:27<00:27,  1.24it/s]Please wait for a moment:  52%|█████▏    | 36/69 [00:28<00:26,  1.24it/s]Please wait for a moment:  54%|█████▎    | 37/69 [00:29<00:25,  1.25it/s]Please wait for a moment:  55%|█████▌    | 38/69 [00:29<00:19,  1.61it/s]Please wait for a moment:  58%|█████▊    | 40/69 [00:29<00:12,  2.29it/s]Please wait for a moment:  59%|█████▉    | 41/69 [00:30<00:14,  1.90it/s]Please wait for a moment:  61%|██████    | 42/69 [00:31<00:19,  1.42it/s]Please wait for a moment:  62%|██████▏   | 43/69 [00:32<00:19,  1.36it/s]Please wait for a moment:  64%|██████▍   | 44/69 [00:33<00:18,  1.33it/s]Please wait for a moment:  65%|██████▌   | 45/69 [00:34<00:18,  1.31it/s]Please wait for a moment:  67%|██████▋   | 46/69 [00:35<00:17,  1.29it/s]Please wait for a moment:  68%|██████▊   | 47/69 [00:35<00:17,  1.27it/s]Please wait for a moment:  70%|██████▉   | 48/69 [00:36<00:16,  1.26it/s]Please wait for a moment:  71%|███████   | 49/69 [00:37<00:16,  1.25it/s]Please wait for a moment:  72%|███████▏  | 50/69 [00:38<00:15,  1.24it/s]Please wait for a moment:  74%|███████▍  | 51/69 [00:39<00:14,  1.24it/s]Please wait for a moment:  75%|███████▌  | 52/69 [00:39<00:13,  1.24it/s]Please wait for a moment:  77%|███████▋  | 53/69 [00:40<00:12,  1.23it/s]Please wait for a moment:  78%|███████▊  | 54/69 [00:41<00:12,  1.23it/s]Please wait for a moment:  80%|███████▉  | 55/69 [00:42<00:11,  1.23it/s]Please wait for a moment:  81%|████████  | 56/69 [00:43<00:10,  1.23it/s]Please wait for a moment:  83%|████████▎ | 57/69 [00:44<00:09,  1.23it/s]Please wait for a moment:  84%|████████▍ | 58/69 [00:45<00:11,  1.02s/it]Please wait for a moment:  86%|████████▌ | 59/69 [00:46<00:09,  1.04it/s]Please wait for a moment:  87%|████████▋ | 60/69 [00:47<00:08,  1.09it/s]Please wait for a moment:  88%|████████▊ | 61/69 [00:47<00:07,  1.13it/s]Please wait for a moment:  90%|████████▉ | 62/69 [00:48<00:06,  1.16it/s]Please wait for a moment:  91%|█████████▏| 63/69 [00:49<00:05,  1.18it/s]Please wait for a moment:  93%|█████████▎| 64/69 [00:50<00:04,  1.20it/s]Please wait for a moment:  94%|█████████▍| 65/69 [00:51<00:03,  1.21it/s]Please wait for a moment:  96%|█████████▌| 66/69 [00:52<00:02,  1.22it/s]Please wait for a moment:  97%|█████████▋| 67/69 [00:52<00:01,  1.23it/s]Please wait for a moment:  99%|█████████▊| 68/69 [00:53<00:00,  1.23it/s]Please wait for a moment: 100%|██████████| 69/69 [00:54<00:00,  1.23it/s]                                                                           0%|          | 0/58 [00:00<?, ?it/s]  2%|▏         | 1/58 [00:02<02:04,  2.18s/it]  3%|▎         | 2/58 [00:04<02:14,  2.40s/it]  5%|▌         | 3/58 [00:06<02:06,  2.30s/it]  7%|▋         | 4/58 [00:09<02:05,  2.33s/it]  9%|▊         | 5/58 [00:11<01:59,  2.26s/it] 10%|█         | 6/58 [00:13<01:56,  2.25s/it] 12%|█▏        | 7/58 [00:14<01:26,  1.69s/it] 14%|█▍        | 8/58 [00:16<01:42,  2.04s/it] 16%|█▌        | 9/58 [00:19<01:40,  2.04s/it] 17%|█▋        | 10/58 [00:21<01:48,  2.26s/it] 19%|█▉        | 11/58 [00:24<01:45,  2.25s/it] 21%|██        | 12/58 [00:26<01:50,  2.41s/it] 22%|██▏       | 13/58 [00:29<01:55,  2.56s/it] 24%|██▍       | 14/58 [00:32<01:53,  2.57s/it] 26%|██▌       | 15/58 [00:34<01:45,  2.45s/it] 28%|██▊       | 16/58 [00:37<01:48,  2.58s/it] 29%|██▉       | 17/58 [00:40<01:49,  2.67s/it] 31%|███       | 18/58 [00:42<01:39,  2.48s/it] 33%|███▎      | 19/58 [00:43<01:19,  2.04s/it] 34%|███▍      | 20/58 [00:45<01:17,  2.04s/it] 36%|███▌      | 21/58 [00:48<01:24,  2.27s/it] 38%|███▊      | 22/58 [00:50<01:28,  2.45s/it] 40%|███▉      | 23/58 [00:53<01:27,  2.51s/it] 41%|████▏     | 24/58 [00:56<01:29,  2.63s/it] 43%|████▎     | 25/58 [00:59<01:26,  2.63s/it] 45%|████▍     | 26/58 [01:01<01:21,  2.54s/it] 47%|████▋     | 27/58 [01:03<01:15,  2.44s/it] 48%|████▊     | 28/58 [01:06<01:14,  2.48s/it] 50%|█████     | 29/58 [01:08<01:11,  2.48s/it] 52%|█████▏    | 30/58 [01:11<01:07,  2.42s/it] 53%|█████▎    | 31/58 [01:16<01:33,  3.47s/it] 55%|█████▌    | 32/58 [01:19<01:24,  3.27s/it] 57%|█████▋    | 33/58 [01:21<01:11,  2.86s/it] 59%|█████▊    | 34/58 [01:24<01:07,  2.83s/it] 60%|██████    | 35/58 [01:26<01:00,  2.64s/it] 62%|██████▏   | 36/58 [01:28<00:53,  2.44s/it] 64%|██████▍   | 37/58 [01:31<00:51,  2.47s/it] 66%|██████▌   | 38/58 [01:33<00:49,  2.45s/it] 67%|██████▋   | 39/58 [01:36<00:49,  2.59s/it] 69%|██████▉   | 40/58 [01:38<00:43,  2.40s/it] 71%|███████   | 41/58 [01:39<00:33,  1.96s/it] 72%|███████▏  | 42/58 [01:41<00:31,  1.94s/it] 74%|███████▍  | 43/58 [01:43<00:32,  2.15s/it] 76%|███████▌  | 44/58 [01:45<00:28,  2.06s/it] 78%|███████▊  | 45/58 [01:48<00:29,  2.26s/it] 79%|███████▉  | 46/58 [01:50<00:26,  2.21s/it] 81%|████████  | 47/58 [01:52<00:24,  2.26s/it] 83%|████████▎ | 48/58 [01:55<00:23,  2.31s/it] 84%|████████▍ | 49/58 [01:57<00:20,  2.24s/it] 86%|████████▌ | 50/58 [01:59<00:17,  2.20s/it] 88%|████████▊ | 51/58 [02:01<00:15,  2.17s/it] 90%|████████▉ | 52/58 [02:04<00:14,  2.38s/it] 91%|█████████▏| 53/58 [02:06<00:11,  2.33s/it] 93%|█████████▎| 54/58 [02:07<00:07,  1.82s/it] 95%|█████████▍| 55/58 [02:09<00:06,  2.07s/it] 97%|█████████▋| 56/58 [02:12<00:04,  2.22s/it] 98%|█████████▊| 57/58 [02:14<00:02,  2.25s/it]100%|██████████| 58/58 [02:16<00:00,  2.11s/it]                                               Please wait for a moment:   0%|          | 0/69 [00:00<?, ?it/s]Please wait for a moment:   1%|▏         | 1/69 [00:01<01:30,  1.33s/it]Please wait for a moment:   3%|▎         | 2/69 [00:02<01:09,  1.04s/it]Please wait for a moment:   4%|▍         | 3/69 [00:02<01:01,  1.07it/s]Please wait for a moment:   6%|▌         | 4/69 [00:03<00:57,  1.12it/s]Please wait for a moment:   7%|▋         | 5/69 [00:04<00:54,  1.17it/s]Please wait for a moment:   9%|▊         | 6/69 [00:05<00:52,  1.19it/s]Please wait for a moment:  10%|█         | 7/69 [00:06<00:51,  1.20it/s]Please wait for a moment:  12%|█▏        | 8/69 [00:07<00:50,  1.21it/s]Please wait for a moment:  13%|█▎        | 9/69 [00:07<00:49,  1.22it/s]Please wait for a moment:  14%|█▍        | 10/69 [00:08<00:47,  1.23it/s]Please wait for a moment:  16%|█▌        | 11/69 [00:09<00:46,  1.24it/s]Please wait for a moment:  17%|█▋        | 12/69 [00:10<00:46,  1.24it/s]Please wait for a moment:  19%|█▉        | 13/69 [00:11<00:45,  1.24it/s]Please wait for a moment:  20%|██        | 14/69 [00:11<00:44,  1.24it/s]Please wait for a moment:  22%|██▏       | 15/69 [00:12<00:43,  1.24it/s]Please wait for a moment:  23%|██▎       | 16/69 [00:13<00:42,  1.23it/s]Please wait for a moment:  25%|██▍       | 17/69 [00:14<00:42,  1.24it/s]Please wait for a moment:  26%|██▌       | 18/69 [00:15<00:41,  1.24it/s]Please wait for a moment:  28%|██▊       | 19/69 [00:15<00:40,  1.24it/s]Please wait for a moment:  29%|██▉       | 20/69 [00:16<00:39,  1.24it/s]Please wait for a moment:  30%|███       | 21/69 [00:17<00:45,  1.05it/s]Please wait for a moment:  32%|███▏      | 22/69 [00:18<00:42,  1.10it/s]Please wait for a moment:  33%|███▎      | 23/69 [00:19<00:40,  1.14it/s]Please wait for a moment:  35%|███▍      | 24/69 [00:20<00:38,  1.17it/s]Please wait for a moment:  36%|███▌      | 25/69 [00:21<00:36,  1.19it/s]Please wait for a moment:  39%|███▉      | 27/69 [00:21<00:21,  1.98it/s]Please wait for a moment:  41%|████      | 28/69 [00:22<00:23,  1.72it/s]Please wait for a moment:  42%|████▏     | 29/69 [00:23<00:25,  1.56it/s]Please wait for a moment:  43%|████▎     | 30/69 [00:23<00:26,  1.46it/s]Please wait for a moment:  45%|████▍     | 31/69 [00:25<00:31,  1.21it/s]Please wait for a moment:  46%|████▋     | 32/69 [00:25<00:30,  1.22it/s]Please wait for a moment:  48%|████▊     | 33/69 [00:26<00:29,  1.22it/s]Please wait for a moment:  49%|████▉     | 34/69 [00:27<00:28,  1.23it/s]Please wait for a moment:  51%|█████     | 35/69 [00:28<00:27,  1.23it/s]Please wait for a moment:  52%|█████▏    | 36/69 [00:29<00:26,  1.23it/s]Please wait for a moment:  54%|█████▎    | 37/69 [00:29<00:25,  1.23it/s]Please wait for a moment:  55%|█████▌    | 38/69 [00:31<00:29,  1.07it/s]Please wait for a moment:  57%|█████▋    | 39/69 [00:31<00:27,  1.11it/s]Please wait for a moment:  58%|█████▊    | 40/69 [00:32<00:25,  1.14it/s]Please wait for a moment:  59%|█████▉    | 41/69 [00:33<00:24,  1.16it/s]Please wait for a moment:  61%|██████    | 42/69 [00:34<00:22,  1.17it/s]Please wait for a moment:  62%|██████▏   | 43/69 [00:35<00:21,  1.19it/s]Please wait for a moment:  64%|██████▍   | 44/69 [00:36<00:20,  1.20it/s]Please wait for a moment:  65%|██████▌   | 45/69 [00:36<00:19,  1.21it/s]Please wait for a moment:  67%|██████▋   | 46/69 [00:37<00:19,  1.20it/s]Please wait for a moment:  68%|██████▊   | 47/69 [00:38<00:18,  1.21it/s]Please wait for a moment:  70%|██████▉   | 48/69 [00:39<00:17,  1.22it/s]Please wait for a moment:  71%|███████   | 49/69 [00:40<00:16,  1.23it/s]Please wait for a moment:  72%|███████▏  | 50/69 [00:40<00:15,  1.23it/s]Please wait for a moment:  74%|███████▍  | 51/69 [00:41<00:14,  1.23it/s]Please wait for a moment:  75%|███████▌  | 52/69 [00:42<00:13,  1.23it/s]Please wait for a moment:  77%|███████▋  | 53/69 [00:43<00:13,  1.23it/s]Please wait for a moment:  78%|███████▊  | 54/69 [00:44<00:12,  1.23it/s]Please wait for a moment:  80%|███████▉  | 55/69 [00:45<00:11,  1.23it/s]Please wait for a moment:  81%|████████  | 56/69 [00:45<00:10,  1.23it/s]Please wait for a moment:  83%|████████▎ | 57/69 [00:46<00:09,  1.24it/s]Please wait for a moment:  84%|████████▍ | 58/69 [00:47<00:08,  1.24it/s]Please wait for a moment:  86%|████████▌ | 59/69 [00:49<00:10,  1.04s/it]Please wait for a moment:  87%|████████▋ | 60/69 [00:49<00:08,  1.03it/s]Please wait for a moment:  91%|█████████▏| 63/69 [00:50<00:03,  1.89it/s]Please wait for a moment:  93%|█████████▎| 64/69 [00:51<00:02,  1.69it/s]Please wait for a moment:  94%|█████████▍| 65/69 [00:52<00:02,  1.55it/s]Please wait for a moment:  96%|█████████▌| 66/69 [00:52<00:02,  1.46it/s]Please wait for a moment:  97%|█████████▋| 67/69 [00:53<00:01,  1.39it/s]Please wait for a moment:  99%|█████████▊| 68/69 [00:54<00:00,  1.35it/s]Please wait for a moment: 100%|██████████| 69/69 [00:55<00:00,  1.31it/s]                                                                           0%|          | 0/58 [00:00<?, ?it/s]  2%|▏         | 1/58 [00:02<02:12,  2.33s/it]  3%|▎         | 2/58 [00:04<02:17,  2.46s/it]  5%|▌         | 3/58 [00:07<02:13,  2.42s/it]  7%|▋         | 4/58 [00:07<01:30,  1.68s/it]  9%|▊         | 5/58 [00:10<01:46,  2.01s/it] 10%|█         | 6/58 [00:12<01:51,  2.15s/it] 12%|█▏        | 7/58 [00:14<01:44,  2.05s/it] 14%|█▍        | 8/58 [00:16<01:43,  2.08s/it] 16%|█▌        | 9/58 [00:18<01:35,  1.94s/it] 17%|█▋        | 10/58 [00:20<01:36,  2.00s/it] 19%|█▉        | 11/58 [00:22<01:32,  1.98s/it] 21%|██        | 12/58 [00:24<01:37,  2.12s/it] 22%|██▏       | 13/58 [00:26<01:29,  1.98s/it] 24%|██▍       | 14/58 [00:28<01:28,  2.00s/it] 26%|██▌       | 15/58 [00:31<01:32,  2.15s/it] 28%|██▊       | 16/58 [00:33<01:31,  2.17s/it] 29%|██▉       | 17/58 [00:35<01:26,  2.10s/it] 31%|███       | 18/58 [00:35<01:03,  1.60s/it] 33%|███▎      | 19/58 [00:38<01:11,  1.84s/it] 34%|███▍      | 20/58 [00:40<01:17,  2.03s/it] 36%|███▌      | 21/58 [00:42<01:14,  2.00s/it] 38%|███▊      | 22/58 [00:44<01:16,  2.13s/it] 40%|███▉      | 23/58 [00:47<01:18,  2.23s/it] 41%|████▏     | 24/58 [00:49<01:12,  2.15s/it] 43%|████▎     | 25/58 [00:51<01:09,  2.09s/it] 45%|████▍     | 26/58 [00:53<01:06,  22026-05-21 15:15:56 | INFO     | app.services.data_sources.akshare_adapter | 使用 AKShare 东方财富接口获取实时行情 trace=-
+tradingagents-backend  | 2026-05-21 15:15:56 | INFO     | app.services.data_sources.akshare_adapter | 📊 [AKShare实时] 000001 - volume_col=成交量, vol=1110211.0, amount=1194144111.5 trace=-
+tradingagents-backend  | 2026-05-21 15:15:56 | INFO     | app.services.data_sources.akshare_adapter | 📊 [AKShare实时] 300750 - volume_col=成交量, vol=338672.0, amount=14239107292.91 trace=-
+tradingagents-backend  | 2026-05-21 15:15:56 | INFO     | app.services.data_sources.akshare_adapter | 📊 [AKShare实时] 600000 - volume_col=成交量, vol=825488.0, amount=736026565.0 trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | app.services.data_sources.akshare_adapter | ✅ AKShare eastmoney 获取到 5854 只股票的实时行情 trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | app.services.data_sources.manager | ⚠️ 数据库中未找到 A股市场的数据源配置，使用默认优先级 trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔍 [步骤1] 开始从数据库读取 Tushare Token... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔍 [DB查询] 开始从数据库读取 Token... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔍 [DB查询] 查询 is_active=True 的配置... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | ✅ [DB查询] 找到激活配置，版本: 4 trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | ✅ [DB查询] 配置中有 2 个数据源 trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔍 [DB查询] 检查数据源: akshare trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔍 [DB查询] 检查数据源: tushare trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | ✅ [DB查询] 找到 Tushare 配置，api_key 长度: 18 trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | ✅ [DB查询] Token 有效 (长度: 18) trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | ✅ [步骤1] 数据库中找到 Token (长度: 18) trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔍 [步骤2] 读取 .env 中的 Token... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | ✅ [步骤2] .env 中找到 Token (长度: 23) trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔄 [步骤3] 尝试使用数据库中的 Tushare Token (超时: 10秒)... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔄 [步骤3.1] 调用 stock_basic API 测试连接... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | WARNING  | tradingagents.dataflows.providers.base_provider.Tushare | ⚠️ [步骤3.1] 数据库 Token 测试失败: 您的token不对，请确认。，尝试降级到 .env 配置... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | WARNING  | tradingagents.dataflows.providers.base_provider.Tushare | ⚠️ [步骤3.2] 数据库 Token 测试失败，尝试降级到 .env 配置... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔄 [步骤4] 尝试使用 .env 中的 Tushare Token (超时: 10秒)... trace=-
+tradingagents-backend  | 2026-05-21 15:15:57 | INFO     | tradingagents.dataflows.providers.base_provider.Tushare | 🔄 [步骤4.1] 调用 stock_basic API 测试连接... trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | ERROR    | tradingagents.dataflows.providers.base_provider.Tushare | ❌ [步骤4.1] .env Token 测试失败: 您的token不对，请确认。 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | WARNING  | app.services.data_sources.manager | Data source tushare is not available trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.data_sources.manager | Data source akshare is available (priority: 2) trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.data_sources.manager | Data source baostock is available (priority: 1) trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.data_sources.akshare_adapter | AKShare: Using yesterday as trade date: 20260520 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.quotes_ingestion_service | 📊 [写入market_quotes] 000001 - volume=1110211.0, amount=1194144111.5, source=akshare_eastmoney trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.quotes_ingestion_service | 📊 [写入market_quotes] 300750 - volume=338672.0, amount=14239107292.91, source=akshare_eastmoney trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.quotes_ingestion_service | 📊 [写入market_quotes] 600000 - volume=825488.0, amount=736026565.0, source=akshare_eastmoney trace=-
+tradingagents-backend  | 2026-05-21 15:15:58,199 | WARNING  | apscheduler.executors.default | Run time of job "实时行情同步（Tushare） (trigger: cron[month='*', day='*', day_of_week='1-5', hour='9-15', minute='*/5'], next run at: 2026-05-21 15:20:00 CST)" was missed by 0:00:58.199366
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 65825049-33b7-4d0f-824f-b4807210d980, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=65825049-33b7-4d0f-824f-b4807210d980
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=65825049-33b7-4d0f-824f-b4807210d980
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: aac6012c-ca04-4ceb-80c1-174ffcf32b16, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=aac6012c-ca04-4ceb-80c1-174ffcf32b16
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=aac6012c-ca04-4ceb-80c1-174ffcf32b16
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 044f7624-c290-406f-80e4-374689695437, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=044f7624-c290-406f-80e4-374689695437
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=044f7624-c290-406f-80e4-374689695437
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: fa2dbc12-1d2a-4e00-8e98-16980c626aaa, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=fa2dbc12-1d2a-4e00-8e98-16980c626aaa
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=fa2dbc12-1d2a-4e00-8e98-16980c626aaa
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 8ad9104c-ce80-4697-b74c-f720e0c4a9f6, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=8ad9104c-ce80-4697-b74c-f720e0c4a9f6
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=8ad9104c-ce80-4697-b74c-f720e0c4a9f6
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 0c8e31aa-1c7d-42c1-9440-c854b8bcd6b0, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=0c8e31aa-1c7d-42c1-9440-c854b8bcd6b0
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=0c8e31aa-1c7d-42c1-9440-c854b8bcd6b0
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: cefd125d-9dcd-4adf-b11b-dd7830dd1e2f, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=cefd125d-9dcd-4adf-b11b-dd7830dd1e2f
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.012s trace=65825049-33b7-4d0f-824f-b4807210d980
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=cefd125d-9dcd-4adf-b11b-dd7830dd1e2f
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 31dd7a88-94f4-4ec5-8d96-bfd963781369, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=31dd7a88-94f4-4ec5-8d96-bfd963781369
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=31dd7a88-94f4-4ec5-8d96-bfd963781369
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: e85686f3-9fd6-4d6f-8baf-1c7f44d535ac, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=e85686f3-9fd6-4d6f-8baf-1c7f44d535ac
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 65825049-33b7-4d0f-824f-b4807210d980, 状态码: 200, 处理时间: 0.018s trace=65825049-33b7-4d0f-824f-b4807210d980
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=e85686f3-9fd6-4d6f-8baf-1c7f44d535ac
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 87a31542-be50-4ff9-93bf-ccfd22e4359b, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=87a31542-be50-4ff9-93bf-ccfd22e4359b
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.018s trace=aac6012c-ca04-4ceb-80c1-174ffcf32b16
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.015s trace=fa2dbc12-1d2a-4e00-8e98-16980c626aaa
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=87a31542-be50-4ff9-93bf-ccfd22e4359b
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 3da35a7e-fca8-4682-aff2-050e072e6c0e, 方法: POST, 路径: /api/analysis/single, 客户端: 172.18.0.5 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.020s trace=044f7624-c290-406f-80e4-374689695437
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.015s trace=8ad9104c-ce80-4697-b74c-f720e0c4a9f6
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 POST /api/analysis/single - 开始处理 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: aac6012c-ca04-4ceb-80c1-174ffcf32b16, 状态码: 200, 处理时间: 0.025s trace=aac6012c-ca04-4ceb-80c1-174ffcf32b16
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: fa2dbc12-1d2a-4e00-8e98-16980c626aaa, 状态码: 200, 处理时间: 0.021s trace=fa2dbc12-1d2a-4e00-8e98-16980c626aaa
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 044f7624-c290-406f-80e4-374689695437, 状态码: 200, 处理时间: 0.025s trace=044f7624-c290-406f-80e4-374689695437
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 8ad9104c-ce80-4697-b74c-f720e0c4a9f6, 状态码: 200, 处理时间: 0.021s trace=8ad9104c-ce80-4697-b74c-f720e0c4a9f6
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.018s trace=0c8e31aa-1c7d-42c1-9440-c854b8bcd6b0
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.016s trace=cefd125d-9dcd-4adf-b11b-dd7830dd1e2f
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 0c8e31aa-1c7d-42c1-9440-c854b8bcd6b0, 状态码: 200, 处理时间: 0.020s trace=0c8e31aa-1c7d-42c1-9440-c854b8bcd6b0
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | uvicorn.access | 172.18.0.5:50116 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.016s trace=31dd7a88-94f4-4ec5-8d96-bfd963781369
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: cefd125d-9dcd-4adf-b11b-dd7830dd1e2f, 状态码: 200, 处理时间: 0.020s trace=cefd125d-9dcd-4adf-b11b-dd7830dd1e2f
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | uvicorn.access | 172.18.0.5:50118 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.014s trace=e85686f3-9fd6-4d6f-8baf-1c7f44d535ac
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 31dd7a88-94f4-4ec5-8d96-bfd963781369, 状态码: 200, 处理时间: 0.019s trace=31dd7a88-94f4-4ec5-8d96-bfd963781369
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | uvicorn.access | 172.18.0.5:50126 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.013s trace=87a31542-be50-4ff9-93bf-ccfd22e4359b
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: e85686f3-9fd6-4d6f-8baf-1c7f44d535ac, 状态码: 200, 处理时间: 0.019s trace=e85686f3-9fd6-4d6f-8baf-1c7f44d535ac
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | uvicorn.access | 172.18.0.5:50140 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 87a31542-be50-4ff9-93bf-ccfd22e4359b, 状态码: 200, 处理时间: 0.018s trace=87a31542-be50-4ff9-93bf-ccfd22e4359b
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | uvicorn.access | 172.18.0.5:43838 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🎯 收到单股分析请求 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 👤 用户信息: {'id': '6a0e9d8bdfed403954fb0eb7', 'username': 'admin', 'email': 'admin@tradingagents.cn', 'name': 'admin', 'is_admin': True, 'roles': ['admin'], 'preferences': {'default_market': 'A-share', 'default_depth': '3', 'default_analysts': ['market', 'fundamentals'], 'auto_refresh': True, 'refresh_interval': 30, 'ui_theme': 'light', 'sidebar_width': 240, 'language': 'zh-CN', 'notifications_enabled': True, 'email_notifications': False, 'desktop_notifications': True, 'analysis_complete_notification': True, 'system_maintenance_notification': True}} trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 📊 请求数据: symbol='600519' stock_code='600519' parameters=AnalysisParameters(market_type='A股', analysis_date=datetime.datetime(2026, 5, 21, 0, 0), research_depth='快速', selected_analysts=['market', 'fundamentals', 'market'], custom_prompt=None, include_sentiment=True, include_risk=True, language='zh-CN', quick_analysis_model='deepseek-chat', deep_analysis_model='deepseek-chat') trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🔧 [单例] 返回现有的 SimpleAnalysisService 实例: 139635367282000 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 📝 创建分析任务: 5d03b497-02af-4563-a1e8-190fea083d68 - 600519 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🔍 内存管理器实例ID: 139635367284592 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.memory_state_manager | 📝 创建任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.memory_state_manager | ⏱️ 预估总时长: 480.0秒 (8.0分钟) trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.memory_state_manager | 📊 当前内存中任务数量: 8 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.memory_state_manager | 🔍 内存管理器实例ID: 139635367284592 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | ✅ 任务状态已创建: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | ✅ 任务创建验证成功: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 53b07f2f-3d44-485f-bb13-53e888ad37b8, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=53b07f2f-3d44-485f-bb13-53e888ad37b8
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=53b07f2f-3d44-485f-bb13-53e888ad37b8
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | ✅ 任务已保存到MongoDB: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ 分析任务已在后台启动: {'task_id': '5d03b497-02af-4563-a1e8-190fea083d68', 'status': 'pending', 'message': '任务已创建，等待执行'} trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 2e63beaa-1316-4121-ab13-f320e34a5943, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=2e63beaa-1316-4121-ab13-f320e34a5943
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=2e63beaa-1316-4121-ab13-f320e34a5943
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 90e7a9cd-36b9-4c30-9b66-a132df03fdd2, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=90e7a9cd-36b9-4c30-9b66-a132df03fdd2
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=90e7a9cd-36b9-4c30-9b66-a132df03fdd2
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 8f348893-5078-4388-a708-83ea83127734, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=8f348893-5078-4388-a708-83ea83127734
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=8f348893-5078-4388-a708-83ea83127734
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: c1f0a565-77c0-4935-bfb9-004701bf76cb, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=c1f0a565-77c0-4935-bfb9-004701bf76cb
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 📝 操作日志已记录: admin - 创建单股分析任务 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=c1f0a565-77c0-4935-bfb9-004701bf76cb
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ POST /api/analysis/single - 状态: 200 - 耗时: 0.035s trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.014s trace=53b07f2f-3d44-485f-bb13-53e888ad37b8
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🚀 [BackgroundTask] 开始执行分析任务: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 📝 [BackgroundTask] task_id=5d03b497-02af-4563-a1e8-190fea083d68, user_id=6a0e9d8bdfed403954fb0eb7 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 📝 [BackgroundTask] request=symbol='600519' stock_code='600519' parameters=AnalysisParameters(market_type='A股', analysis_date=datetime.datetime(2026, 5, 21, 0, 0), research_depth='快速', selected_analysts=['market', 'fundamentals', 'market'], custom_prompt=None, include_sentiment=True, include_risk=True, language='zh-CN', quick_analysis_model='deepseek-chat', deep_analysis_model='deepseek-chat') trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🔧 [BackgroundTask] 正在获取服务实例... trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🔧 [单例] 返回现有的 SimpleAnalysisService 实例: 139635367282000 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | ✅ [BackgroundTask] 服务实例获取成功: 139635367282000 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | webapi | 🚀 [BackgroundTask] 准备调用 execute_analysis_background... trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🎯🎯🎯 [ENTRY] execute_analysis_background 方法被调用: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🎯🎯🎯 [ENTRY] user_id=6a0e9d8bdfed403954fb0eb7, stock_code=600519 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🚀 开始后台执行分析任务: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | app.services.simple_analysis_service | 🔍 开始验证股票代码: 600519 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58,269 | INFO     | stock_validator | 📊 [数据准备-异步] 开始准备股票数据: 600519 (市场: A股, 时长: 30天)
+tradingagents-backend  | 2026-05-21 15:15:58,270 | INFO     | stock_validator | 📊 [A股数据-异步] 开始准备600519的数据 (时长: 30天)
+tradingagents-backend  | 2026-05-21 15:15:58,270 | INFO     | stock_validator | 📅 [A股数据-异步] 实际数据范围: 2025-05-21 到 2026-05-21 (365天)
+tradingagents-backend  | 2026-05-21 15:15:58,271 | INFO     | agents | 📊 [数据源优先级] 股票代码: 600519, 市场分类: a_shares
+tradingagents-backend  | 2026-05-21 15:15:58,272 | WARNING  | agents | ⚠️ [数据源优先级] 数据库中没有找到数据源配置
+tradingagents-backend  | 2026-05-21 15:15:58,273 | INFO     | agents | 📊 [数据源优先级] 使用默认顺序: ['tushare', 'akshare', 'baostock']
+tradingagents-backend  | 2026-05-21 15:15:58,278 | INFO     | agents | ✅ [数据来源: MongoDB-akshare] 600519, 243条记录 (period=daily)
+tradingagents-backend  | 2026-05-21 15:15:58,279 | INFO     | stock_validator | ✅ [A股数据-异步] 数据库数据检查通过: 找到243条记录，最新日期: 2026-05-21
+tradingagents-backend  | 2026-05-21 15:15:58,280 | INFO     | agents | 📊 [统一接口] 获取600519基本信息...
+tradingagents-backend  | 2026-05-21 15:15:58,281 | INFO     | dataflows | 📊 [数据来源: mongodb] 开始获取股票信息: 600519
+tradingagents-backend  | 2026-05-21 15:15:58 | INFO     | tradingagents.config | [runtime_settings] TA_USE_APP_CACHE evaluated -> False (source=env, env=false) trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:58,282 | INFO     | dataflows | 🔧 [配置检查] use_app_cache_enabled() 返回值: False
+tradingagents-backend  | 2026-05-21 15:15:58,282 | INFO     | dataflows | 🔧 [配置] ta_use_app_cache=False, current_source=mongodb
+tradingagents-backend  | 2026-05-21 15:15:58,283 | WARNING  | dataflows | ⚠️ [数据来源: mongodb] 不支持股票信息获取，尝试降级: 600519
+tradingagents-backend  | 2026-05-21 15:15:58,284 | ERROR    | dataflows | 🔄 mongodb失败，尝试备用数据源获取股票信息...
+tradingagents-backend  | 2026-05-21 15:15:58,285 | INFO     | dataflows | 🔄 尝试备用数据源获取股票信息: ChinaDataSource.MONGODB
+tradingagents-backend  | 2026-05-21 15:15:58,286 | WARNING  | dataflows | ⚠️ [股票信息] ChinaDataSource.MONGODB不支持股票信息获取
+tradingagents-backend  | 2026-05-21 15:15:58,287 | INFO     | dataflows | 🔄 尝试备用数据源获取股票信息: ChinaDataSource.TUSHARE
+tradingagents-backend  | 2026-05-21 15:15:58,287 | ERROR    | dataflows | ❌ 备用数据源ChinaDataSource.TUSHARE失败: 'DataSourceManager' object has no attribute '_get_tushare_stock_info'
+tradingagents-backend  | 2026-05-21 15:15:58,288 | INFO     | dataflows | 🔄 尝试备用数据源获取股票信息: ChinaDataSource.AKSHARE
+tradingagents-backend  | 2026-05-21 15:15:57,960 | ERROR    | dataflows | ❌ [股票信息] AKShare获取失败: 600519, 错误: If using all scalar values, you must pass an index
+tradingagents-backend  | 2026-05-21 15:15:57,962 | WARNING  | dataflows | ⚠️ [数据来源: ChinaDataSource.AKSHARE] 返回无效信息
+tradingagents-backend  | 2026-05-21 15:15:57,963 | INFO     | dataflows | 🔄 尝试备用数据源获取股票信息: ChinaDataSource.BAOSTOCK
+tradingagents-backend  | login success!
+tradingagents-backend  | logout success!
+tradingagents-backend  | 2026-05-21 15:15:59,249 | INFO     | dataflows | ✅ [数据来源: 备用数据源] 降级成功获取股票信息: ChinaDataSource.BAOSTOCK
+tradingagents-backend  | 2026-05-21 15:15:59,251 | INFO     | stock_validator | ✅ [A股数据-异步] 基本信息获取成功: 600519 - 贵州茅台
+tradingagents-backend  | 2026-05-21 15:15:59,253 | INFO     | agents | 📅 [配置验证] ===== MARKET_ANALYST_LOOKBACK_DAYS 配置检查 =====
+tradingagents-backend  | 2026-05-21 15:15:59,254 | INFO     | agents | 📅 [配置验证] 从配置文件读取: 365天
+tradingagents-backend  | 2026-05-21 15:15:59,254 | INFO     | agents | 📅 [配置验证] 配置来源: app.core.config.Settings
+tradingagents-backend  | 2026-05-21 15:15:59,255 | INFO     | agents | 📅 [配置验证] 环境变量: MARKET_ANALYST_LOOKBACK_DAYS=365
+tradingagents-backend  | 2026-05-21 15:15:59,256 | INFO     | agents | 📅 [智能日期] ===== 日期范围计算结果 =====
+tradingagents-backend  | 2026-05-21 15:15:59,257 | INFO     | agents | 📅 [智能日期] 原始输入: 2025-05-21 至 2026-05-21
+tradingagents-backend  | 2026-05-21 15:15:59,257 | INFO     | agents | 📅 [智能日期] 回溯天数: 365天
+tradingagents-backend  | 2026-05-21 15:15:59,258 | INFO     | agents | 📅 [智能日期] 计算结果: 2025-05-21 至 2026-05-21
+tradingagents-backend  | 2026-05-21 15:15:59,259 | INFO     | agents | 📅 [智能日期] 实际天数: 365天
+tradingagents-backend  | 2026-05-21 15:15:59,259 | INFO     | agents | 💡 [智能日期] 说明: 自动扩展日期范围以处理周末、节假日和数据延迟
+tradingagents-backend  | 2026-05-21 15:15:59,260 | INFO     | agents | 📊 [统一接口] 开始获取中国股票数据
+tradingagents-backend  | 2026-05-21 15:15:59,261 | INFO     | agents | 🔍 [股票代码追踪] get_china_stock_data_unified 接收到的原始股票代码: '600519' (类型: <class 'str'>)
+tradingagents-backend  | 2026-05-21 15:15:59,262 | INFO     | agents | 🔍 [股票代码追踪] 股票代码长度: 6
+tradingagents-backend  | 2026-05-21 15:15:59,263 | INFO     | agents | 🔍 [股票代码追踪] 股票代码字符: ['6', '0', '0', '5', '1', '9']
+tradingagents-backend  | 2026-05-21 15:15:59,263 | INFO     | dataflows | 🔍 [股票代码追踪] data_source_manager.get_china_stock_data_unified 接收到的股票代码: '600519' (类型: <class 'str'>)
+tradingagents-backend  | 2026-05-21 15:15:59,264 | INFO     | dataflows | 🔍 [股票代码追踪] 股票代码长度: 6
+tradingagents-backend  | 2026-05-21 15:15:59,265 | INFO     | dataflows | 🔍 [股票代码追踪] 股票代码字符: ['6', '0', '0', '5', '1', '9']
+tradingagents-backend  | 2026-05-21 15:15:59,265 | INFO     | dataflows | 🔍 [股票代码追踪] 调用 manager.get_stock_data，传入参数: symbol='600519', start_date='2025-05-21', end_date='2026-05-21'
+tradingagents-backend  | 2026-05-21 15:15:59,266 | INFO     | dataflows | 📊 [数据来源: mongodb] 开始获取daily数据: 600519
+tradingagents-backend  | 2026-05-21 15:15:59,266 | INFO     | dataflows | 🔍 [股票代码追踪] DataSourceManager.get_stock_data 接收到的股票代码: '600519' (类型: <class 'str'>)
+tradingagents-backend  | 2026-05-21 15:15:59,267 | INFO     | dataflows | 🔍 [股票代码追踪] 股票代码长度: 6
+tradingagents-backend  | 2026-05-21 15:15:59,267 | INFO     | dataflows | 🔍 [股票代码追踪] 股票代码字符: ['6', '0', '0', '5', '1', '9']
+tradingagents-backend  | 2026-05-21 15:15:59,268 | INFO     | dataflows | 🔍 [股票代码追踪] 当前数据源: mongodb
+tradingagents-backend  | 2026-05-21 15:15:59,268 | INFO     | agents | 📊 [数据源优先级] 股票代码: 600519, 市场分类: a_shares
+tradingagents-backend  | 2026-05-21 15:15:59,270 | WARNING  | agents | ⚠️ [数据源优先级] 数据库中没有找到数据源配置
+tradingagents-backend  | 2026-05-21 15:15:59,270 | INFO     | agents | 📊 [数据源优先级] 使用默认顺序: ['tushare', 'akshare', 'baostock']
+tradingagents-backend  | 2026-05-21 15:15:59,275 | INFO     | agents | ✅ [数据来源: MongoDB-akshare] 600519, 243条记录 (period=daily)
+tradingagents-backend  | 2026-05-21 15:15:59,276 | INFO     | dataflows | ✅ [数据来源: MongoDB缓存] 成功获取daily数据: 600519 (243条记录)
+tradingagents-backend  | 2026-05-21 15:15:59,277 | INFO     | dataflows | 📊 [技术指标] 开始计算技术指标，原始数据: 243条
+tradingagents-backend  | 2026-05-21 15:15:59,281 | INFO     | dataflows | ✅ [技术指标] 技术指标计算完成
+tradingagents-backend  | 2026-05-21 15:15:59,282 | INFO     | dataflows | 🔍 [技术指标详情] ===== 最近5个交易日数据 =====
+tradingagents-backend  | 2026-05-21 15:15:59,283 | INFO     | dataflows | 🔍 [技术指标详情] 第1天 (N/A):
+tradingagents-backend  | 2026-05-21 15:15:59,284 | INFO     | dataflows |    价格: 开=1335.15, 高=1339.28, 低=1327.11, 收=1332.95
+tradingagents-backend  | 2026-05-21 15:15:59,284 | INFO     | dataflows |    MA: MA5=1347.02, MA10=1364.01, MA20=1394.79, MA60=1427.80
+tradingagents-backend  | 2026-05-21 15:15:59,285 | INFO     | dataflows |    MACD: DIF=-24.7417, DEA=-18.0333, MACD=-13.4168
+tradingagents-backend  | 2026-05-21 15:15:59,285 | INFO     | dataflows |    RSI: RSI6=14.56, RSI12=27.34, RSI24=37.30 (同花顺风格)
+tradingagents-backend  | 2026-05-21 15:15:59,286 | INFO     | dataflows |    RSI14: 28.97 (国际标准)
+tradingagents-backend  | 2026-05-21 15:15:59,287 | INFO     | dataflows |    BOLL: 上=1473.11, 中=1394.79, 下=1316.47
+tradingagents-backend  | 2026-05-21 15:15:59,287 | INFO     | dataflows | 🔍 [技术指标详情] 第2天 (N/A):
+tradingagents-backend  | 2026-05-21 15:15:59,288 | INFO     | dataflows |    价格: 开=1336.00, 高=1342.68, 低=1319.61, 收=1323.00
+tradingagents-backend  | 2026-05-21 15:15:59,289 | INFO     | dataflows |    MA: MA5=1339.35, MA10=1356.19, MA20=1387.56, MA60=1424.44
+tradingagents-backend  | 2026-05-21 15:15:59,289 | INFO     | dataflows |    MACD: DIF=-26.5240, DEA=-19.7314, MACD=-13.5852
+tradingagents-backend  | 2026-05-21 15:15:59,290 | INFO     | dataflows |    RSI: RSI6=11.98, RSI12=25.31, RSI24=36.09 (同花顺风格)
+tradingagents-backend  | 2026-05-21 15:15:59,290 | INFO     | dataflows |    RSI14: 23.69 (国际标准)
+tradingagents-backend  | 2026-05-21 15:15:59,291 | INFO     | dataflows |    BOLL: 上=1464.28, 中=1387.56, 下=1310.84
+tradingagents-backend  | 2026-05-21 15:15:59,291 | INFO     | dataflows | 🔍 [技术指标详情] 第3天 (N/A):
+tradingagents-backend  | 2026-05-21 15:15:59,292 | INFO     | dataflows |    价格: 开=1321.90, 高=1329.99, 低=1318.00, 收=1324.30
+tradingagents-backend  | 2026-05-21 15:15:59,292 | INFO     | dataflows |    MA: MA5=1333.30, MA10=1350.14, MA20=1380.64, MA60=1421.43
+tradingagents-backend  | 2026-05-21 15:15:59,293 | INFO     | dataflows |    MACD: DIF=-27.5145, DEA=-21.2880, MACD=-12.4529
+tradingagents-backend  | 2026-05-21 15:15:59,293 | INFO     | dataflows |    RSI: RSI6=14.36, RSI12=26.09, RSI24=36.37 (同花顺风格)
+tradingagents-backend  | 2026-05-21 15:15:59,294 | INFO     | dataflows |    RSI14: 3.49 (国际标准)
+tradingagents-backend  | 2026-05-21 15:15:59,295 | INFO     | dataflows |    BOLL: 上=1453.67, 中=1380.64, 下=1307.60
+tradingagents-backend  | 2026-05-21 15:15:59,295 | INFO     | dataflows | 🔍 [技术指标详情] 第4天 (N/A):
+tradingagents-backend  | 2026-05-21 15:15:59,296 | INFO     | dataflows |    价格: 开=1321.00, 高=1332.99, 低=1314.00, 收=1315.00
+tradingagents-backend  | 2026-05-21 15:15:59,296 | INFO     | dataflows |    MA: MA5=1327.48, MA10=1344.14, MA20=1376.02, MA60=1418.27
+tradingagents-backend  | 2026-05-21 15:15:59,297 | INFO     | dataflows |    MACD: DIF=-28.7188, DEA=-22.7742, MACD=-11.8893
+tradingagents-backend  | 2026-05-21 15:15:59,297 | INFO     | dataflows |    RSI: RSI6=11.66, RSI12=24.12, RSI24=35.21 (同花顺风格)
+tradingagents-backend  | 2026-05-21 15:15:59,298 | INFO     | dataflows |    RSI14: 5.13 (国际标准)
+tradingagents-backend  | 2026-05-21 15:15:59,298 | INFO     | dataflows |    BOLL: 上=1453.50, 中=1376.02, 下=1298.55
+tradingagents-backend  | 2026-05-21 15:15:59,299 | INFO     | dataflows | 🔍 [技术指标详情] 第5天 (N/A):
+tradingagents-backend  | 2026-05-21 15:15:59,299 | INFO     | dataflows |    价格: 开=1312.98, 高=1323.52, 低=1311.91, 收=1316.36
+tradingagents-backend  | 2026-05-21 15:15:59,300 | INFO     | dataflows |    MA: MA5=1322.32, MA10=1338.67, MA20=1371.30, MA60=1415.44
+tradingagents-backend  | 2026-05-21 15:15:59,300 | INFO     | dataflows |    MACD: DIF=-29.2266, DEA=-24.0647, MACD=-10.3239
+tradingagents-backend  | 2026-05-21 15:15:59,301 | INFO     | dataflows |    RSI: RSI6=14.48, RSI12=25.03, RSI24=35.52 (同花顺风格)
+tradingagents-backend  | 2026-05-21 15:15:59,302 | INFO     | dataflows |    RSI14: 4.70 (国际标准)
+tradingagents-backend  | 2026-05-21 15:15:59,302 | INFO     | dataflows |    BOLL: 上=1451.31, 中=1371.30, 下=1291.29
+tradingagents-backend  | 2026-05-21 15:15:59,303 | INFO     | dataflows | 🔍 [技术指标详情] ===== 数据详情结束 =====
+tradingagents-backend  | 2026-05-21 15:15:59,304 | INFO     | dataflows | ✅ 找到成交量列: volume
+tradingagents-backend  | 2026-05-21 15:15:59,304 | INFO     | dataflows | ✅ [MongoDB] 已计算技术指标: MA5/10/20/60, MACD, RSI, BOLL
+tradingagents-backend  | 2026-05-21 15:15:59,305 | INFO     | dataflows | ✅ [数据来源: mongodb] 成功获取股票数据: 600519 (602字符, 耗时0.04秒)
+tradingagents-backend  | 2026-05-21 15:15:59,305 | INFO     | dataflows | 🔍 [股票代码追踪] 返回结果统计: 总行数=36, 数据行数=0, 结果长度=602字符
+tradingagents-backend  | 2026-05-21 15:15:59,306 | INFO     | dataflows | 🔍 [股票代码追踪] 返回结果前500字符: 📊 股票600519(600519) - 技术分析数据
+tradingagents-backend  | 数据期间: 2025-05-21 至 2026-05-21
+tradingagents-backend  | 数据条数: 243条 (展示最近5个交易日)
+tradingagents-backend  | 
+tradingagents-backend  | 💰 最新价格: ¥1316.36
+tradingagents-backend  | 📈 涨跌额: +1.36 (+0.10%)
+tradingagents-backend  | 
+tradingagents-backend  | 📊 移动平均线 (MA):
+tradingagents-backend  |    MA5:  ¥1322.32 (价格在MA5下方 ↓)
+tradingagents-backend  |    MA10: ¥1338.67 (价格在MA10下方 ↓)
+tradingagents-backend  |    MA20: ¥1371.30 (价格在MA20下方 ↓)
+tradingagents-backend  |    MA60: ¥1415.44 (价格在MA60下方 ↓)
+tradingagents-backend  | 
+tradingagents-backend  | 📈 MACD指标:
+tradingagents-backend  |    DIF:  -29.227
+tradingagents-backend  |    DEA:  -24.065
+tradingagents-backend  |    MACD: -10.324 (空头 ↓)
+tradingagents-backend  | 
+tradingagents-backend  | 📉 RSI指标 (同花顺风格):
+tradingagents-backend  |    RSI6:  14.48 (超卖 ⚠️)
+tradingagents-backend  |    RSI12: 25.03
+tradingagents-backend  |    RSI24: 35.52
+tradingagents-backend  |    趋势: 空头排列 ↓
+tradingagents-backend  | 
+tradingagents-backend  | 📊 布林带 (BOLL):
+tradingagents-backend  |    上轨: ¥1451.31
+tradingagents-backend  |    中轨: ¥1371.30
+tradingagents-backend  |    下轨: ¥1291.29
+tradingagents-backend  |    价格位置: 15.7% (接
+tradingagents-backend  | 2026-05-21 15:15:59,307 | INFO     | agents | ✅ [统一接口] 中国股票数据获取成功
+tradingagents-backend  | 2026-05-21 15:15:59,307 | INFO     | stock_validator | ✅ [A股数据-异步] 历史数据获取成功: 600519
+tradingagents-backend  | 2026-05-21 15:15:59,308 | INFO     | stock_validator | 🎉 [A股数据-异步] 数据准备完成: 600519 - 贵州茅台
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ 股票代码验证通过: 600519 - 贵州茅台 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📊 市场类型: A股 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📈 历史数据: 有 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📋 基本信息: 有 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 3da35a7e-fca8-4682-aff2-050e072e6c0e, 状态码: 200, 处理时间: 1.085s trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📊 [线程] 创建进度跟踪器: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:43852 - "POST /api/analysis/single HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 53b07f2f-3d44-485f-bb13-53e888ad37b8, 状态码: 200, 处理时间: 1.064s trace=53b07f2f-3d44-485f-bb13-53e888ad37b8
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:54960 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.quotes_ingestion_service | ✅ 行情入库完成 source=akshare_eastmoney, matched=5854, upserted=0, modified=5854 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 1.063s trace=2e63beaa-1316-4121-ab13-f320e34a5943
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 1.063s trace=90e7a9cd-36b9-4c30-9b66-a132df03fdd2
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.progress.tracker | 📊 [Redis进度] Redis连接成功: redis:6379 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59,320 | INFO     | apscheduler.executors.default | Job "实时行情入库服务 (trigger: interval[0:06:00], next run at: 2026-05-21 15:19:57 CST)" executed successfully
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 2e63beaa-1316-4121-ab13-f320e34a5943, 状态码: 200, 处理时间: 1.070s trace=2e63beaa-1316-4121-ab13-f320e34a5943
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.progress.tracker | 📊 [Redis进度] 初始化完成: 5d03b497-02af-4563-a1e8-190fea083d68, 步骤数: 19 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:54970 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [线程] 进度跟踪器创建完成: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 1.066s trace=8f348893-5078-4388-a708-83ea83127734
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 90e7a9cd-36b9-4c30-9b66-a132df03fdd2, 状态码: 200, 处理时间: 1.070s trace=90e7a9cd-36b9-4c30-9b66-a132df03fdd2
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:54982 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 1.065s trace=c1f0a565-77c0-4935-bfb9-004701bf76cb
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 8d68a242-86b4-4799-b01d-24bc74d2ae8b, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=8d68a242-86b4-4799-b01d-24bc74d2ae8b
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.progress_log_handler | 📊 [进度日志] 注册跟踪器: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 8f348893-5078-4388-a708-83ea83127734, 状态码: 200, 处理时间: 1.072s trace=8f348893-5078-4388-a708-83ea83127734
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:54984 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=8d68a242-86b4-4799-b01d-24bc74d2ae8b
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: c1f0a565-77c0-4935-bfb9-004701bf76cb, 状态码: 200, 处理时间: 1.072s trace=c1f0a565-77c0-4935-bfb9-004701bf76cb
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:54990 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.memory_state_manager | 📊 更新任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 -> running (10%) trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.006s trace=8d68a242-86b4-4799-b01d-24bc74d2ae8b
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 8d68a242-86b4-4799-b01d-24bc74d2ae8b, 状态码: 200, 处理时间: 0.009s trace=8d68a242-86b4-4799-b01d-24bc74d2ae8b
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | uvicorn.access | 172.18.0.5:54996 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.memory_state_manager | 📊 更新任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 -> running (20%) trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🚀 [线程池] 提交分析任务到共享线程池: 5d03b497-02af-4563-a1e8-190fea083d68 - 600519 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | tradingagents.init | 🚀 TradingAgents-CN 日志系统初始化完成 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | tradingagents.init | 📁 日志目录: /app/logs trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | tradingagents.init | 📊 日志级别: INFO trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | tradingagents.init | 🐳 Docker环境检测到，使用容器优化配置 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59,354 | INFO     | analysis_thread | 🔄 [线程池] 开始执行分析: 5d03b497-02af-4563-a1e8-190fea083d68 - 600519
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔄 [线程池] 开始执行分析: 5d03b497-02af-4563-a1e8-190fea083d68 - 600519 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.memory_state_manager | 📊 更新任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 -> running (7%) trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📝 [分析服务] 用户指定模型: quick=deepseek-chat, deep=deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 开始验证模型对: quick=deepseek-chat, deep=deepseek-chat, depth=快速 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 分析深度要求: {'min_capability': 1, 'quick_model_min': 1, 'deep_model_min': 1, 'required_features': [<ModelFeature.TOOL_CALLING: 'tool_calling'>], 'description': '1级快速分析：任何模型都可以，优先选择快速响应的模型'} trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] 查询结果: doc=存在 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] 文档版本: 4, is_active: True trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] llm_configs 数量: 4 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] 找到模型配置: deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 📊 [MongoDB配置] deepseek-chat: features=[<ModelFeature.TOOL_CALLING: 'tool_calling'>], roles=[<ModelRole.BOTH: 'both'>] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] 查询结果: doc=存在 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] 文档版本: 4, is_active: True trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] llm_configs 数量: 4 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 [MongoDB] 找到模型配置: deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 📊 [MongoDB配置] deepseek-chat: features=[<ModelFeature.TOOL_CALLING: 'tool_calling'>], roles=[<ModelRole.BOTH: 'both'>] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 快速模型配置: {'model_name': 'deepseek-chat', 'capability_level': 3, 'suitable_roles': [<ModelRole.BOTH: 'both'>], 'features': [<ModelFeature.TOOL_CALLING: 'tool_calling'>], 'recommended_depths': ['快速', '基础', '标准'], 'performance_metrics': {'speed': 3, 'cost': 3, 'quality': 3}} trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 深度模型配置: {'model_name': 'deepseek-chat', 'capability_level': 3, 'suitable_roles': [<ModelRole.BOTH: 'both'>], 'features': [<ModelFeature.TOOL_CALLING: 'tool_calling'>], 'recommended_depths': ['快速', '基础', '标准'], 'performance_metrics': {'speed': 3, 'cost': 3, 'quality': 3}} trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 检查快速模型能力等级: 3 >= 1? trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 检查快速模型角色: [<ModelRole.BOTH: 'both'>] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 检查快速模型特性: [<ModelFeature.TOOL_CALLING: 'tool_calling'>] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 检查深度模型能力等级: 3 >= 1? trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 检查深度模型角色: [<ModelRole.BOTH: 'both'>] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 检查必需特性: [<ModelFeature.TOOL_CALLING: 'tool_calling'>] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 验证结果: valid=True, warnings=0条 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.model_capability_service | 🔍 警告详情: [] trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ 用户选择的模型验证通过: quick=deepseek-chat, deep=deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 使用模型配置的 API Key trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 模型 deepseek-chat 使用厂家默认 API: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 使用模型配置的 API Key trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 模型 deepseek-chat 使用厂家默认 API: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [供应商查找] 快速模型 deepseek-chat 对应的供应商: deepseek trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [API地址] 快速模型使用 backend_url: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [供应商查找] 深度模型 deepseek-chat 对应的供应商: deepseek trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [API地址] 深度模型使用 backend_url: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [供应商验证] 两个模型来自同一厂家: deepseek trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📊 [市场类型] 使用市场类型: A股 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [配置创建] 接收到的research_depth参数: 快速 (类型: str) trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📝 [等级确认] 使用中文等级: '快速' trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔧 [1级-快速分析] A股使用统一工具，确保数据源正确和稳定性 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔧 [1级-快速分析] 使用用户配置的模型: quick=deepseek-chat, deep=deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 使用模型配置的 API Key trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 模型 deepseek-chat 使用厂家默认 API: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 使用模型配置的 API Key trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ [同步查询] 模型 deepseek-chat 使用厂家默认 API: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | ✅ 使用数据库配置的 backend_url: https://api.deepseek.com trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    来源: 模型 deepseek-chat 的配置或厂家 deepseek 的默认地址 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔑 快速模型 API Key: 已配置 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔑 深度模型 API Key: 已配置 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📋 ========== 创建分析配置完成 ========== trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    🎯 研究深度: 快速 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    🔥 辩论轮次: 1 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    ⚖️ 风险讨论轮次: 1 trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    💾 记忆功能: False trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    🌐 在线工具: True trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    🤖 LLM供应商: deepseek trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    ⚡ 快速模型: deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service |    🧠 深度模型: deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 📋 ======================================== trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [模型验证] 配置中的快速模型: deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [模型验证] 配置中的深度模型: deepseek-chat trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔍 [模型验证] 配置中的LLM供应商: deepseek trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.memory_state_manager | 📊 更新任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 -> running (9%) trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.simple_analysis_service | 🔧 创建新的TradingAgents实例（并发安全模式）... trace=-
+tradingagents-backend  | 2026-05-21 15:15:59,430 | INFO     | agents | 🔧 [创建LLM] provider=deepseek, model=deepseek-chat, url=https://api.deepseek.com
+tradingagents-backend  | 2026-05-21 15:15:59,431 | INFO     | agents | 🔑 [API Key] 来源: 数据库配置
+tradingagents-backend  | 2026-05-21 15:15:59,432 | INFO     | agents | 🔧 [创建LLM] provider=deepseek, model=deepseek-chat, url=https://api.deepseek.com
+tradingagents-backend  | 2026-05-21 15:15:59,433 | INFO     | agents | 🔑 [API Key] 来源: 数据库配置
+tradingagents-backend  | 2026-05-21 15:15:59,434 | INFO     | agents | ✅ [DeepSeek] 已通过 llm_clients 初始化成功并应用用户配置的模型参数
+tradingagents-backend  | 2026-05-21 15:15:59,439 | INFO     | agents | 🔧 [ConditionalLogic] 初始化完成:
+tradingagents-backend  | 2026-05-21 15:15:59,440 | INFO     | agents |    - max_debate_rounds: 1
+tradingagents-backend  | 2026-05-21 15:15:59,440 | INFO     | agents |    - max_risk_discuss_rounds: 1
+tradingagents-backend  | 2026-05-21 15:15:59 | ERROR    | app.services.simple_analysis_service | ❌ [线程池] 分析执行失败: 5d03b497-02af-4563-a1e8-190fea083d68 - Branch with name `should_continue_market` already exists for node `Market Analyst` trace=-
+tradingagents-backend  | 2026-05-21 15:15:59 | ERROR    | app.services.simple_analysis_service | ❌ 后台分析任务失败: 5d03b497-02af-4563-a1e8-190fea083d68 - ❌ 分析失败
+tradingagents-backend  | 
+tradingagents-backend  | 分析过程中发生错误。
+tradingagents-backend  | 
+tradingagents-backend  | 💡 建议：
+tradingagents-backend  | 1. 检查输入参数是否正确
+tradingagents-backend  | 2. 查看技术细节了解具体错误
+tradingagents-backend  | 3. 稍后重试
+tradingagents-backend  | 4. 如问题持续，请联系技术支持 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.memory_state_manager | 📊 更新任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 -> failed (0%) trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | app.services.progress_log_handler | 📊 [进度日志] 注销跟踪器: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:15:59 | INFO     | webapi | ✅ [BackgroundTask] 分析任务完成: 5d03b497-02af-4563-a1e8-190fea083d68 trace=3da35a7e-fca8-4682-aff2-050e072e6c0e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 78940858-cbeb-40e6-a2f6-54b8523ec63e, 方法: GET, 路径: /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status, 客户端: 172.18.0.5 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | 🔄 GET /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status - 开始处理 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | 🔍 [NEW ROUTE] 进入新版状态查询路由: 5d03b497-02af-4563-a1e8-190fea083d68 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | 👤 [NEW ROUTE] 用户: {'id': '6a0e9d8bdfed403954fb0eb7', 'username': 'admin', 'email': 'admin@tradingagents.cn', 'name': 'admin', 'is_admin': True, 'roles': ['admin'], 'preferences': {'default_market': 'A-share', 'default_depth': '3', 'default_analysts': ['market', 'fundamentals'], 'auto_refresh': True, 'refresh_interval': 30, 'ui_theme': 'light', 'sidebar_width': 240, 'language': 'zh-CN', 'notifications_enabled': True, 'email_notifications': False, 'desktop_notifications': True, 'analysis_complete_notification': True, 'system_maintenance_notification': True}} trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 🔧 [单例] 返回现有的 SimpleAnalysisService 实例: 139635367282000 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | 🔧 [NEW ROUTE] 获取分析服务实例: 139635367282000 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 🔍 查询任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 🔍 当前服务实例ID: 139635367282000 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 🔍 内存管理器实例ID: 139635367284592 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 🔍 全局内存管理器实例ID: 139635367284592 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 📊 内存中任务统计: {'total_tasks': 8, 'status_distribution': {'failed': 8}, 'running_tasks': 0, 'completed_tasks': 0, 'failed_tasks': 8} trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | ✅ 找到任务: 5d03b497-02af-4563-a1e8-190fea083d68 - 状态: failed trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 📊 [Redis进度] 获取到详细进度: 5d03b497-02af-4563-a1e8-190fea083d68 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.services.simple_analysis_service | 📋 从steps数组提取当前步骤信息: index=4, name=🚀 启动引擎 trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | 📊 [NEW ROUTE] 查询结果: True trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | ✅ GET /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status - 状态: 200 - 耗时: 0.013s trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 78940858-cbeb-40e6-a2f6-54b8523ec63e, 状态码: 200, 处理时间: 0.015s trace=78940858-cbeb-40e6-a2f6-54b8523ec63e
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | uvicorn.access | 172.18.0.5:55010 - "GET /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.middleware.request_id | 请求开始 - trace_id: c3a77132-d79f-46c8-b3f3-fc223d3233cb, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=c3a77132-d79f-46c8-b3f3-fc223d3233cb
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=c3a77132-d79f-46c8-b3f3-fc223d3233cb
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=c3a77132-d79f-46c8-b3f3-fc223d3233cb
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | app.middleware.request_id | 请求完成 - trace_id: c3a77132-d79f-46c8-b3f3-fc223d3233cb, 状态码: 200, 处理时间: 0.007s trace=c3a77132-d79f-46c8-b3f3-fc223d3233cb
+tradingagents-backend  | 2026-05-21 15:16:00 | INFO     | uvicorn.access | 172.18.0.5:55016 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:03 | INFO     | app.middleware.request_id | 请求开始 - trace_id: c59fb04b-f3e3-4e1c-9f4a-1ba9dd572fa1, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=c59fb04b-f3e3-4e1c-9f4a-1ba9dd572fa1
+tradingagents-backend  | 2026-05-21 15:16:03 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=c59fb04b-f3e3-4e1c-9f4a-1ba9dd572fa1
+tradingagents-backend  | 2026-05-21 15:16:03 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=c59fb04b-f3e3-4e1c-9f4a-1ba9dd572fa1
+tradingagents-backend  | 2026-05-21 15:16:03 | INFO     | app.middleware.request_id | 请求完成 - trace_id: c59fb04b-f3e3-4e1c-9f4a-1ba9dd572fa1, 状态码: 200, 处理时间: 0.005s trace=c59fb04b-f3e3-4e1c-9f4a-1ba9dd572fa1
+tradingagents-backend  | 2026-05-21 15:16:03 | INFO     | uvicorn.access | 172.18.0.5:55026 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 4fbbaf01-028e-4adc-bba0-8bb572e87adc, 方法: GET, 路径: /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status, 客户端: 172.18.0.5 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | webapi | 🔄 GET /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status - 开始处理 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | webapi | 🔍 [NEW ROUTE] 进入新版状态查询路由: 5d03b497-02af-4563-a1e8-190fea083d68 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | webapi | 👤 [NEW ROUTE] 用户: {'id': '6a0e9d8bdfed403954fb0eb7', 'username': 'admin', 'email': 'admin@tradingagents.cn', 'name': 'admin', 'is_admin': True, 'roles': ['admin'], 'preferences': {'default_market': 'A-share', 'default_depth': '3', 'default_analysts': ['market', 'fundamentals'], 'auto_refresh': True, 'refresh_interval': 30, 'ui_theme': 'light', 'sidebar_width': 240, 'language': 'zh-CN', 'notifications_enabled': True, 'email_notifications': False, 'desktop_notifications': True, 'analysis_complete_notification': True, 'system_maintenance_notification': True}} trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 🔧 [单例] 返回现有的 SimpleAnalysisService 实例: 139635367282000 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | webapi | 🔧 [NEW ROUTE] 获取分析服务实例: 139635367282000 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 🔍 查询任务状态: 5d03b497-02af-4563-a1e8-190fea083d68 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 🔍 当前服务实例ID: 139635367282000 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 🔍 内存管理器实例ID: 139635367284592 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 🔍 全局内存管理器实例ID: 139635367284592 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 📊 内存中任务统计: {'total_tasks': 8, 'status_distribution': {'failed': 8}, 'running_tasks': 0, 'completed_tasks': 0, 'failed_tasks': 8} trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | ✅ 找到任务: 5d03b497-02af-4563-a1e8-190fea083d68 - 状态: failed trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 📊 [Redis进度] 获取到详细进度: 5d03b497-02af-4563-a1e8-190fea083d68 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.services.simple_analysis_service | 📋 从steps数组提取当前步骤信息: index=4, name=🚀 启动引擎 trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | webapi | 📊 [NEW ROUTE] 查询结果: True trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | webapi | ✅ GET /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status - 状态: 200 - 耗时: 0.012s trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 4fbbaf01-028e-4adc-bba0-8bb572e87adc, 状态码: 200, 处理时间: 0.014s trace=4fbbaf01-028e-4adc-bba0-8bb572e87adc
+tradingagents-backend  | 2026-05-21 15:16:04 | INFO     | uvicorn.access | 172.18.0.5:33076 - "GET /api/analysis/tasks/5d03b497-02af-4563-a1e8-190fea083d68/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:06 | INFO     | app.middleware.request_id | 请求开始 - trace_id: c9d1a020-0ad7-416f-afea-f05c4e860910, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=c9d1a020-0ad7-416f-afea-f05c4e860910
+tradingagents-backend  | 2026-05-21 15:16:06 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=c9d1a020-0ad7-416f-afea-f05c4e860910
+tradingagents-backend  | 2026-05-21 15:16:06 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=c9d1a020-0ad7-416f-afea-f05c4e860910
+tradingagents-backend  | 2026-05-21 15:16:06 | INFO     | app.middleware.request_id | 请求完成 - trace_id: c9d1a020-0ad7-416f-afea-f05c4e860910, 状态码: 200, 处理时间: 0.006s trace=c9d1a020-0ad7-416f-afea-f05c4e860910
+tradingagents-backend  | 2026-05-21 15:16:06 | INFO     | uvicorn.access | 172.18.0.5:33082 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 549c7089-25ff-4209-805e-b432846bf404, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=549c7089-25ff-4209-805e-b432846bf404
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=549c7089-25ff-4209-805e-b432846bf404
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=549c7089-25ff-4209-805e-b432846bf404
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 549c7089-25ff-4209-805e-b432846bf404, 状态码: 200, 处理时间: 0.004s trace=549c7089-25ff-4209-805e-b432846bf404
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | uvicorn.access | 172.18.0.5:33086 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 5bca75f4-5195-4aa4-b292-8a378eb1e13c, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=5bca75f4-5195-4aa4-b292-8a378eb1e13c
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=5bca75f4-5195-4aa4-b292-8a378eb1e13c
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.003s trace=5bca75f4-5195-4aa4-b292-8a378eb1e13c
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 5bca75f4-5195-4aa4-b292-8a378eb1e13c, 状态码: 200, 处理时间: 0.006s trace=5bca75f4-5195-4aa4-b292-8a378eb1e13c
+tradingagents-backend  | 2026-05-21 15:16:10 | INFO     | uvicorn.access | 172.18.0.5:33088 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:11 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 715ffa6c-5d63-4bd0-9bca-370cb8535619, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=715ffa6c-5d63-4bd0-9bca-370cb8535619
+tradingagents-backend  | 2026-05-21 15:16:11 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=715ffa6c-5d63-4bd0-9bca-370cb8535619
+tradingagents-backend  | 2026-05-21 15:16:11 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=715ffa6c-5d63-4bd0-9bca-370cb8535619
+tradingagents-backend  | 2026-05-21 15:16:11 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 715ffa6c-5d63-4bd0-9bca-370cb8535619, 状态码: 200, 处理时间: 0.004s trace=715ffa6c-5d63-4bd0-9bca-370cb8535619
+tradingagents-backend  | 2026-05-21 15:16:11 | INFO     | uvicorn.access | 127.0.0.1:55366 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:13 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 37e9930e-d73e-48b7-8c59-7da974fd0e6e, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=37e9930e-d73e-48b7-8c59-7da974fd0e6e
+tradingagents-backend  | 2026-05-21 15:16:13 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=37e9930e-d73e-48b7-8c59-7da974fd0e6e
+tradingagents-backend  | 2026-05-21 15:16:13 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=37e9930e-d73e-48b7-8c59-7da974fd0e6e
+tradingagents-backend  | 2026-05-21 15:16:13 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 37e9930e-d73e-48b7-8c59-7da974fd0e6e, 状态码: 200, 处理时间: 0.005s trace=37e9930e-d73e-48b7-8c59-7da974fd0e6e
+tradingagents-backend  | 2026-05-21 15:16:13 | INFO     | uvicorn.access | 172.18.0.5:33096 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:17 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 76129744-a7de-4008-8c5f-530010cd9220, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=76129744-a7de-4008-8c5f-530010cd9220
+tradingagents-backend  | 2026-05-21 15:16:17 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=76129744-a7de-4008-8c5f-530010cd9220
+tradingagents-backend  | 2026-05-21 15:16:17 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=76129744-a7de-4008-8c5f-530010cd9220
+tradingagents-backend  | 2026-05-21 15:16:17 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 76129744-a7de-4008-8c5f-530010cd9220, 状态码: 200, 处理时间: 0.005s trace=76129744-a7de-4008-8c5f-530010cd9220
+tradingagents-backend  | 2026-05-21 15:16:17 | INFO     | uvicorn.access | 172.18.0.5:56678 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:20 | INFO     | app.middleware.request_id | 请求开始 - trace_id: ae9ac382-abf9-40bc-9382-dda7a504fcad, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=ae9ac382-abf9-40bc-9382-dda7a504fcad
+tradingagents-backend  | 2026-05-21 15:16:20 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=ae9ac382-abf9-40bc-9382-dda7a504fcad
+tradingagents-backend  | 2026-05-21 15:16:20 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=ae9ac382-abf9-40bc-9382-dda7a504fcad
+tradingagents-backend  | 2026-05-21 15:16:20 | INFO     | app.middleware.request_id | 请求完成 - trace_id: ae9ac382-abf9-40bc-9382-dda7a504fcad, 状态码: 200, 处理时间: 0.005s trace=ae9ac382-abf9-40bc-9382-dda7a504fcad
+tradingagents-backend  | 2026-05-21 15:16:20 | INFO     | uvicorn.access | 172.18.0.5:56690 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:23 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 90d5076c-f15e-4329-a66d-7dd9d709496e, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=90d5076c-f15e-4329-a66d-7dd9d709496e
+tradingagents-backend  | 2026-05-21 15:16:23 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=90d5076c-f15e-4329-a66d-7dd9d709496e
+tradingagents-backend  | 2026-05-21 15:16:23 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.006s trace=90d5076c-f15e-4329-a66d-7dd9d709496e
+tradingagents-backend  | 2026-05-21 15:16:23 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 90d5076c-f15e-4329-a66d-7dd9d709496e, 状态码: 200, 处理时间: 0.009s trace=90d5076c-f15e-4329-a66d-7dd9d709496e
+tradingagents-backend  | 2026-05-21 15:16:23 | INFO     | uvicorn.access | 172.18.0.5:56706 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:26 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 37f75c18-52e7-4999-809d-6d8360efc095, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=37f75c18-52e7-4999-809d-6d8360efc095
+tradingagents-backend  | 2026-05-21 15:16:26 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=37f75c18-52e7-4999-809d-6d8360efc095
+tradingagents-backend  | 2026-05-21 15:16:26 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=37f75c18-52e7-4999-809d-6d8360efc095
+tradingagents-backend  | 2026-05-21 15:16:26 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 37f75c18-52e7-4999-809d-6d8360efc095, 状态码: 200, 处理时间: 0.006s trace=37f75c18-52e7-4999-809d-6d8360efc095
+tradingagents-backend  | 2026-05-21 15:16:26 | INFO     | uvicorn.access | 172.18.0.5:54384 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:28 | INFO     | app.middleware.request_id | 请求开始 - trace_id: c973727d-8a49-4aa3-98eb-ec7994a12e99, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=c973727d-8a49-4aa3-98eb-ec7994a12e99
+tradingagents-backend  | 2026-05-21 15:16:28 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=c973727d-8a49-4aa3-98eb-ec7994a12e99
+tradingagents-backend  | 2026-05-21 15:16:28 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=c973727d-8a49-4aa3-98eb-ec7994a12e99
+tradingagents-backend  | 2026-05-21 15:16:28 | INFO     | app.middleware.request_id | 请求完成 - trace_id: c973727d-8a49-4aa3-98eb-ec7994a12e99, 状态码: 200, 处理时间: 0.007s trace=c973727d-8a49-4aa3-98eb-ec7994a12e99
+tradingagents-backend  | 2026-05-21 15:16:28 | INFO     | uvicorn.access | 172.18.0.5:54390 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:31 | INFO     | app.middleware.request_id | 请求开始 - trace_id: b02db254-764d-4d87-8433-e9b362450e81, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=b02db254-764d-4d87-8433-e9b362450e81
+tradingagents-backend  | 2026-05-21 15:16:31 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=b02db254-764d-4d87-8433-e9b362450e81
+tradingagents-backend  | 2026-05-21 15:16:31 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.005s trace=b02db254-764d-4d87-8433-e9b362450e81
+tradingagents-backend  | 2026-05-21 15:16:31 | INFO     | app.middleware.request_id | 请求完成 - trace_id: b02db254-764d-4d87-8433-e9b362450e81, 状态码: 200, 处理时间: 0.008s trace=b02db254-764d-4d87-8433-e9b362450e81
+tradingagents-backend  | 2026-05-21 15:16:31 | INFO     | uvicorn.access | 172.18.0.5:54400 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:34 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 8445cc2e-4c51-405e-b4b5-d881b30ae495, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=8445cc2e-4c51-405e-b4b5-d881b30ae495
+tradingagents-backend  | 2026-05-21 15:16:34 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=8445cc2e-4c51-405e-b4b5-d881b30ae495
+tradingagents-backend  | 2026-05-21 15:16:34 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=8445cc2e-4c51-405e-b4b5-d881b30ae495
+tradingagents-backend  | 2026-05-21 15:16:34 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 8445cc2e-4c51-405e-b4b5-d881b30ae495, 状态码: 200, 处理时间: 0.007s trace=8445cc2e-4c51-405e-b4b5-d881b30ae495
+tradingagents-backend  | 2026-05-21 15:16:34 | INFO     | uvicorn.access | 172.18.0.5:39126 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:37 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 30801b2e-23e9-40e2-bd4a-10e569c14bf0, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=30801b2e-23e9-40e2-bd4a-10e569c14bf0
+tradingagents-backend  | 2026-05-21 15:16:37 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=30801b2e-23e9-40e2-bd4a-10e569c14bf0
+tradingagents-backend  | 2026-05-21 15:16:37 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.005s trace=30801b2e-23e9-40e2-bd4a-10e569c14bf0
+tradingagents-backend  | 2026-05-21 15:16:37 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 30801b2e-23e9-40e2-bd4a-10e569c14bf0, 状态码: 200, 处理时间: 0.008s trace=30801b2e-23e9-40e2-bd4a-10e569c14bf0
+tradingagents-backend  | 2026-05-21 15:16:37 | INFO     | uvicorn.access | 172.18.0.5:39140 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | app.middleware.request_id | 请求开始 - trace_id: a88739b0-fb6a-484e-ad6d-2d021cc81853, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=a88739b0-fb6a-484e-ad6d-2d021cc81853
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=a88739b0-fb6a-484e-ad6d-2d021cc81853
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.001s trace=a88739b0-fb6a-484e-ad6d-2d021cc81853
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | app.middleware.request_id | 请求完成 - trace_id: a88739b0-fb6a-484e-ad6d-2d021cc81853, 状态码: 200, 处理时间: 0.003s trace=a88739b0-fb6a-484e-ad6d-2d021cc81853
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | uvicorn.access | 127.0.0.1:49780 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 9a6b7278-8a7e-46df-8915-1ed1483dd137, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=9a6b7278-8a7e-46df-8915-1ed1483dd137
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=9a6b7278-8a7e-46df-8915-1ed1483dd137
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | app.middleware.request_id | 请求开始 - trace_id: e5181647-2752-492d-97a8-0492f62d7650, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=e5181647-2752-492d-97a8-0492f62d7650
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=e5181647-2752-492d-97a8-0492f62d7650
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.005s trace=9a6b7278-8a7e-46df-8915-1ed1483dd137
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 9a6b7278-8a7e-46df-8915-1ed1483dd137, 状态码: 200, 处理时间: 0.008s trace=9a6b7278-8a7e-46df-8915-1ed1483dd137
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | uvicorn.access | 172.18.0.5:39142 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.006s trace=e5181647-2752-492d-97a8-0492f62d7650
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | app.middleware.request_id | 请求完成 - trace_id: e5181647-2752-492d-97a8-0492f62d7650, 状态码: 200, 处理时间: 0.007s trace=e5181647-2752-492d-97a8-0492f62d7650
+tradingagents-backend  | 2026-05-21 15:16:40 | INFO     | uvicorn.access | 172.18.0.5:39144 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:44 | INFO     | app.middleware.request_id | 请求开始 - trace_id: f47af146-3221-430c-ad43-df59b4fd78d2, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=f47af146-3221-430c-ad43-df59b4fd78d2
+tradingagents-backend  | 2026-05-21 15:16:44 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=f47af146-3221-430c-ad43-df59b4fd78d2
+tradingagents-backend  | 2026-05-21 15:16:44 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=f47af146-3221-430c-ad43-df59b4fd78d2
+tradingagents-backend  | 2026-05-21 15:16:44 | INFO     | app.middleware.request_id | 请求完成 - trace_id: f47af146-3221-430c-ad43-df59b4fd78d2, 状态码: 200, 处理时间: 0.006s trace=f47af146-3221-430c-ad43-df59b4fd78d2
+tradingagents-backend  | 2026-05-21 15:16:44 | INFO     | uvicorn.access | 172.18.0.5:51318 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:47 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 3a76e3e1-18f8-4bed-95f5-bd43d9c05afc, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=3a76e3e1-18f8-4bed-95f5-bd43d9c05afc
+tradingagents-backend  | 2026-05-21 15:16:47 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=3a76e3e1-18f8-4bed-95f5-bd43d9c05afc
+tradingagents-backend  | 2026-05-21 15:16:47 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.005s trace=3a76e3e1-18f8-4bed-95f5-bd43d9c05afc
+tradingagents-backend  | 2026-05-21 15:16:47 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 3a76e3e1-18f8-4bed-95f5-bd43d9c05afc, 状态码: 200, 处理时间: 0.007s trace=3a76e3e1-18f8-4bed-95f5-bd43d9c05afc
+tradingagents-backend  | 2026-05-21 15:16:47 | INFO     | uvicorn.access | 172.18.0.5:51332 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: bfadd98c-49de-484b-b117-b61df0ec0e82, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=bfadd98c-49de-484b-b117-b61df0ec0e82
+tradingagents-backend  | 2026-05-21 15:16:50 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=bfadd98c-49de-484b-b117-b61df0ec0e82
+tradingagents-backend  | 2026-05-21 15:16:50 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=bfadd98c-49de-484b-b117-b61df0ec0e82
+tradingagents-backend  | 2026-05-21 15:16:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: bfadd98c-49de-484b-b117-b61df0ec0e82, 状态码: 200, 处理时间: 0.006s trace=bfadd98c-49de-484b-b117-b61df0ec0e82
+tradingagents-backend  | 2026-05-21 15:16:50 | INFO     | uvicorn.access | 172.18.0.5:51334 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:53 | INFO     | app.middleware.request_id | 请求开始 - trace_id: dfdad188-edcb-49cc-a397-1fd42d478e30, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=dfdad188-edcb-49cc-a397-1fd42d478e30
+tradingagents-backend  | 2026-05-21 15:16:53 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=dfdad188-edcb-49cc-a397-1fd42d478e30
+tradingagents-backend  | 2026-05-21 15:16:53 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=dfdad188-edcb-49cc-a397-1fd42d478e30
+tradingagents-backend  | 2026-05-21 15:16:53 | INFO     | app.middleware.request_id | 请求完成 - trace_id: dfdad188-edcb-49cc-a397-1fd42d478e30, 状态码: 200, 处理时间: 0.006s trace=dfdad188-edcb-49cc-a397-1fd42d478e30
+tradingagents-backend  | 2026-05-21 15:16:53 | INFO     | uvicorn.access | 172.18.0.5:45584 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:55 | INFO     | app.middleware.request_id | 请求开始 - trace_id: d4abd728-7118-490e-970c-8ec14363d005, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=d4abd728-7118-490e-970c-8ec14363d005
+tradingagents-backend  | 2026-05-21 15:16:55 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=d4abd728-7118-490e-970c-8ec14363d005
+tradingagents-backend  | 2026-05-21 15:16:55 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=d4abd728-7118-490e-970c-8ec14363d005
+tradingagents-backend  | 2026-05-21 15:16:55 | INFO     | app.middleware.request_id | 请求完成 - trace_id: d4abd728-7118-490e-970c-8ec14363d005, 状态码: 200, 处理时间: 0.006s trace=d4abd728-7118-490e-970c-8ec14363d005
+tradingagents-backend  | 2026-05-21 15:16:55 | INFO     | uvicorn.access | 172.18.0.5:45596 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:16:58 | INFO     | app.middleware.request_id | 请求开始 - trace_id: b6511364-2409-4845-83a7-e51fef339607, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=b6511364-2409-4845-83a7-e51fef339607
+tradingagents-backend  | 2026-05-21 15:16:58 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=b6511364-2409-4845-83a7-e51fef339607
+tradingagents-backend  | 2026-05-21 15:16:58 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=b6511364-2409-4845-83a7-e51fef339607
+tradingagents-backend  | 2026-05-21 15:16:58 | INFO     | app.middleware.request_id | 请求完成 - trace_id: b6511364-2409-4845-83a7-e51fef339607, 状态码: 200, 处理时间: 0.006s trace=b6511364-2409-4845-83a7-e51fef339607
+tradingagents-backend  | 2026-05-21 15:16:58 | INFO     | uvicorn.access | 172.18.0.5:45598 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:01 | INFO     | app.middleware.request_id | 请求开始 - trace_id: c547e1af-8683-4826-be4a-0875f51978f6, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=c547e1af-8683-4826-be4a-0875f51978f6
+tradingagents-backend  | 2026-05-21 15:17:01 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=c547e1af-8683-4826-be4a-0875f51978f6
+tradingagents-backend  | 2026-05-21 15:17:01 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=c547e1af-8683-4826-be4a-0875f51978f6
+tradingagents-backend  | 2026-05-21 15:17:01 | INFO     | app.middleware.request_id | 请求完成 - trace_id: c547e1af-8683-4826-be4a-0875f51978f6, 状态码: 200, 处理时间: 0.006s trace=c547e1af-8683-4826-be4a-0875f51978f6
+tradingagents-backend  | 2026-05-21 15:17:01 | INFO     | uvicorn.access | 172.18.0.5:52236 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:04 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 4b169ef1-3214-49bb-8b29-d393467d593e, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=4b169ef1-3214-49bb-8b29-d393467d593e
+tradingagents-backend  | 2026-05-21 15:17:04 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=4b169ef1-3214-49bb-8b29-d393467d593e
+tradingagents-backend  | 2026-05-21 15:17:04 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.003s trace=4b169ef1-3214-49bb-8b29-d393467d593e
+tradingagents-backend  | 2026-05-21 15:17:04 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 4b169ef1-3214-49bb-8b29-d393467d593e, 状态码: 200, 处理时间: 0.006s trace=4b169ef1-3214-49bb-8b29-d393467d593e
+tradingagents-backend  | 2026-05-21 15:17:04 | INFO     | uvicorn.access | 172.18.0.5:52252 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:07 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 2c81fe72-af39-49ab-815a-efc1d024e761, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=2c81fe72-af39-49ab-815a-efc1d024e761
+tradingagents-backend  | 2026-05-21 15:17:07 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=2c81fe72-af39-49ab-815a-efc1d024e761
+tradingagents-backend  | 2026-05-21 15:17:07 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.004s trace=2c81fe72-af39-49ab-815a-efc1d024e761
+tradingagents-backend  | 2026-05-21 15:17:07 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 2c81fe72-af39-49ab-815a-efc1d024e761, 状态码: 200, 处理时间: 0.007s trace=2c81fe72-af39-49ab-815a-efc1d024e761
+tradingagents-backend  | 2026-05-21 15:17:07 | INFO     | uvicorn.access | 172.18.0.5:52264 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:08 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 5e41d2b8-9ce5-4f0d-81fe-10471cdeac64, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=5e41d2b8-9ce5-4f0d-81fe-10471cdeac64
+tradingagents-backend  | 2026-05-21 15:17:08 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=5e41d2b8-9ce5-4f0d-81fe-10471cdeac64
+tradingagents-backend  | 2026-05-21 15:17:08 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=5e41d2b8-9ce5-4f0d-81fe-10471cdeac64
+tradingagents-backend  | 2026-05-21 15:17:08 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 5e41d2b8-9ce5-4f0d-81fe-10471cdeac64, 状态码: 200, 处理时间: 0.004s trace=5e41d2b8-9ce5-4f0d-81fe-10471cdeac64
+tradingagents-backend  | 2026-05-21 15:17:08 | INFO     | uvicorn.access | 127.0.0.1:43054 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:10 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 89cca95f-e301-4aa0-ab83-d920d9bfe4d4, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=89cca95f-e301-4aa0-ab83-d920d9bfe4d4
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=89cca95f-e301-4aa0-ab83-d920d9bfe4d4
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 7451ccae-6dda-40c6-9139-a2d67a110e66, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=7451ccae-6dda-40c6-9139-a2d67a110e66
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=7451ccae-6dda-40c6-9139-a2d67a110e66
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.006s trace=89cca95f-e301-4aa0-ab83-d920d9bfe4d4
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 89cca95f-e301-4aa0-ab83-d920d9bfe4d4, 状态码: 200, 处理时间: 0.009s trace=89cca95f-e301-4aa0-ab83-d920d9bfe4d4
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | uvicorn.access | 172.18.0.5:55240 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.006s trace=7451ccae-6dda-40c6-9139-a2d67a110e66
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 7451ccae-6dda-40c6-9139-a2d67a110e66, 状态码: 200, 处理时间: 0.008s trace=7451ccae-6dda-40c6-9139-a2d67a110e66
+tradingagents-backend  | 2026-05-21 15:17:11 | INFO     | uvicorn.access | 172.18.0.5:55242 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:36 | INFO     | app.middleware.request_id | 请求开始 - trace_id: bc157457-4f37-47b1-970a-0b8740fca288, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=bc157457-4f37-47b1-970a-0b8740fca288
+tradingagents-backend  | 2026-05-21 15:17:36 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=bc157457-4f37-47b1-970a-0b8740fca288
+tradingagents-backend  | 2026-05-21 15:17:36 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=bc157457-4f37-47b1-970a-0b8740fca288
+tradingagents-backend  | 2026-05-21 15:17:36 | INFO     | app.middleware.request_id | 请求完成 - trace_id: bc157457-4f37-47b1-970a-0b8740fca288, 状态码: 200, 处理时间: 0.004s trace=bc157457-4f37-47b1-970a-0b8740fca288
+tradingagents-backend  | 2026-05-21 15:17:36 | INFO     | uvicorn.access | 127.0.0.1:53558 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 66633315-439c-42d9-a25b-82a0eb1ce24d, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=66633315-439c-42d9-a25b-82a0eb1ce24d
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=66633315-439c-42d9-a25b-82a0eb1ce24d
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | app.middleware.request_id | 请求开始 - trace_id: cd44945e-8207-4136-ae9e-e9eb0d9f81e1, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=cd44945e-8207-4136-ae9e-e9eb0d9f81e1
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=cd44945e-8207-4136-ae9e-e9eb0d9f81e1
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.008s trace=66633315-439c-42d9-a25b-82a0eb1ce24d
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 66633315-439c-42d9-a25b-82a0eb1ce24d, 状态码: 200, 处理时间: 0.010s trace=66633315-439c-42d9-a25b-82a0eb1ce24d
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | uvicorn.access | 172.18.0.5:53190 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.007s trace=cd44945e-8207-4136-ae9e-e9eb0d9f81e1
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | app.middleware.request_id | 请求完成 - trace_id: cd44945e-8207-4136-ae9e-e9eb0d9f81e1, 状态码: 200, 处理时间: 0.009s trace=cd44945e-8207-4136-ae9e-e9eb0d9f81e1
+tradingagents-backend  | 2026-05-21 15:17:51 | INFO     | uvicorn.access | 172.18.0.5:53192 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:18:05 | INFO     | app.middleware.request_id | 请求开始 - trace_id: fd658a13-27c7-44a5-b3c9-f4e14d50eff3, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=fd658a13-27c7-44a5-b3c9-f4e14d50eff3
+tradingagents-backend  | 2026-05-21 15:18:05 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=fd658a13-27c7-44a5-b3c9-f4e14d50eff3
+tradingagents-backend  | 2026-05-21 15:18:05 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.001s trace=fd658a13-27c7-44a5-b3c9-f4e14d50eff3
+tradingagents-backend  | 2026-05-21 15:18:05 | INFO     | app.middleware.request_id | 请求完成 - trace_id: fd658a13-27c7-44a5-b3c9-f4e14d50eff3, 状态码: 200, 处理时间: 0.003s trace=fd658a13-27c7-44a5-b3c9-f4e14d50eff3
+tradingagents-backend  | 2026-05-21 15:18:05 | INFO     | uvicorn.access | 127.0.0.1:39242 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:18:34 | INFO     | app.middleware.request_id | 请求开始 - trace_id: a10b1407-5ae5-43e5-a878-819a113b096a, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=a10b1407-5ae5-43e5-a878-819a113b096a
+tradingagents-backend  | 2026-05-21 15:18:34 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=a10b1407-5ae5-43e5-a878-819a113b096a
+tradingagents-backend  | 2026-05-21 15:18:34 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=a10b1407-5ae5-43e5-a878-819a113b096a
+tradingagents-backend  | 2026-05-21 15:18:34 | INFO     | app.middleware.request_id | 请求完成 - trace_id: a10b1407-5ae5-43e5-a878-819a113b096a, 状态码: 200, 处理时间: 0.004s trace=a10b1407-5ae5-43e5-a878-819a113b096a
+tradingagents-backend  | 2026-05-21 15:18:34 | INFO     | uvicorn.access | 127.0.0.1:59142 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 27fc93b8-a053-418d-9d23-e14f601d9e90, 方法: GET, 路径: /api/notifications/unread_count, 客户端: 172.18.0.5 trace=27fc93b8-a053-418d-9d23-e14f601d9e90
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | webapi | 🔄 GET /api/notifications/unread_count - 开始处理 trace=27fc93b8-a053-418d-9d23-e14f601d9e90
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 5ea03174-fbbf-441a-beb2-fe2736d36e94, 方法: GET, 路径: /api/sync/multi-source/status, 客户端: 172.18.0.5 trace=5ea03174-fbbf-441a-beb2-fe2736d36e94
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | webapi | 🔄 GET /api/sync/multi-source/status - 开始处理 trace=5ea03174-fbbf-441a-beb2-fe2736d36e94
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | webapi | ✅ GET /api/notifications/unread_count - 状态: 200 - 耗时: 0.007s trace=27fc93b8-a053-418d-9d23-e14f601d9e90
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | webapi | ✅ GET /api/sync/multi-source/status - 状态: 200 - 耗时: 0.006s trace=5ea03174-fbbf-441a-beb2-fe2736d36e94
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 27fc93b8-a053-418d-9d23-e14f601d9e90, 状态码: 200, 处理时间: 0.011s trace=27fc93b8-a053-418d-9d23-e14f601d9e90
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | uvicorn.access | 172.18.0.5:48112 - "GET /api/notifications/unread_count HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 5ea03174-fbbf-441a-beb2-fe2736d36e94, 状态码: 200, 处理时间: 0.009s trace=5ea03174-fbbf-441a-beb2-fe2736d36e94
+tradingagents-backend  | 2026-05-21 15:18:50 | INFO     | uvicorn.access | 172.18.0.5:48110 - "GET /api/sync/multi-source/status HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:19:01 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 2b752d93-4583-4181-885e-f9d4c0ae5120, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=2b752d93-4583-4181-885e-f9d4c0ae5120
+tradingagents-backend  | 2026-05-21 15:19:01 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=2b752d93-4583-4181-885e-f9d4c0ae5120
+tradingagents-backend  | 2026-05-21 15:19:01 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.001s trace=2b752d93-4583-4181-885e-f9d4c0ae5120
+tradingagents-backend  | 2026-05-21 15:19:01 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 2b752d93-4583-4181-885e-f9d4c0ae5120, 状态码: 200, 处理时间: 0.003s trace=2b752d93-4583-4181-885e-f9d4c0ae5120
+tradingagents-backend  | 2026-05-21 15:19:01 | INFO     | uvicorn.access | 127.0.0.1:49758 - "GET /api/health HTTP/1.1" 200 trace=-
+tradingagents-backend  | 2026-05-21 15:19:29 | INFO     | app.middleware.request_id | 请求开始 - trace_id: 847a0ddf-eccc-4c1c-99db-fc7a6e39cd18, 方法: GET, 路径: /api/health, 客户端: 127.0.0.1 trace=847a0ddf-eccc-4c1c-99db-fc7a6e39cd18
+tradingagents-backend  | 2026-05-21 15:19:29 | INFO     | webapi | 🔄 GET /api/health - 开始处理 trace=847a0ddf-eccc-4c1c-99db-fc7a6e39cd18
+tradingagents-backend  | 2026-05-21 15:19:29 | INFO     | webapi | ✅ GET /api/health - 状态: 200 - 耗时: 0.002s trace=847a0ddf-eccc-4c1c-99db-fc7a6e39cd18
+tradingagents-backend  | 2026-05-21 15:19:29 | INFO     | app.middleware.request_id | 请求完成 - trace_id: 847a0ddf-eccc-4c1c-99db-fc7a6e39cd18, 状态码: 200, 处理时间: 0.006s trace=847a0ddf-eccc-4c1c-99db-fc7a6e39cd18
+tradingagents-backend  | 2026-05-21 15:19:29 | INFO     | uvicorn.access | 127.0.0.1:57656 - "GET /api/health HTTP/1.1" 200 trace=-

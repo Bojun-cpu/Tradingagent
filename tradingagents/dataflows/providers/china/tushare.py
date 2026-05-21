@@ -7,6 +7,7 @@ from datetime import datetime, date, timedelta
 import pandas as pd
 import asyncio
 import logging
+import os
 
 from ..base_provider import BaseStockDataProvider
 from tradingagents.config.providers_config import get_provider_config
@@ -37,6 +38,30 @@ class TushareProvider(BaseStockDataProvider):
         if not TUSHARE_AVAILABLE:
             self.logger.error("❌ Tushare库未安装，请运行: pip install tushare")
 
+    def _get_bool_env(self, key: str, default: bool = False) -> bool:
+        value = os.getenv(key)
+        if value is None:
+            return default
+        return value.strip().lower() in {"true", "1", "yes", "on"}
+
+    def _is_valid_token(self, token: Optional[str]) -> bool:
+        if not token:
+            return False
+        token = token.strip()
+        if not token or len(token) <= 10:
+            return False
+        lowered = token.lower()
+        if lowered.startswith(("your_", "your-")):
+            return False
+        if lowered.endswith(("_here", "-here")):
+            return False
+        if "..." in token:
+            return False
+        return True
+
+    def _is_enabled(self) -> bool:
+        return self._get_bool_env("TUSHARE_ENABLED", False)
+
     def _get_token_from_database(self) -> Optional[str]:
         """
         从数据库读取 Tushare Token
@@ -65,9 +90,12 @@ class TushareProvider(BaseStockDataProvider):
                         ds_type = ds_config.get('type')
                         self.logger.info(f"🔍 [DB查询] 检查数据源: {ds_type}")
                         if ds_type == 'tushare':
+                            if not ds_config.get('enabled', True):
+                                self.logger.info("Tushare is disabled in database config; skipping token")
+                                return None
                             api_key = ds_config.get('api_key')
                             self.logger.info(f"✅ [DB查询] 找到 Tushare 配置，api_key 长度: {len(api_key) if api_key else 0}")
-                            if api_key and not api_key.startswith("your_"):
+                            if self._is_valid_token(api_key):
                                 self.logger.info(f"✅ [DB查询] Token 有效 (长度: {len(api_key)})")
                                 return api_key
                             else:
@@ -87,6 +115,10 @@ class TushareProvider(BaseStockDataProvider):
 
     def connect_sync(self) -> bool:
         """同步连接到Tushare"""
+        if not self._is_enabled():
+            self.logger.info("Tushare disabled or token is not configured; skipping connection test")
+            return False
+
         if not TUSHARE_AVAILABLE:
             self.logger.error("❌ Tushare库不可用")
             return False
@@ -105,7 +137,7 @@ class TushareProvider(BaseStockDataProvider):
 
             self.logger.info("🔍 [步骤2] 读取 .env 中的 Token...")
             env_token = self.config.get('token')
-            if env_token:
+            if self._is_valid_token(env_token):
                 self.logger.info(f"✅ [步骤2] .env 中找到 Token (长度: {len(env_token)})")
             else:
                 self.logger.info("⚠️ [步骤2] .env 中未找到 Token")
@@ -137,7 +169,7 @@ class TushareProvider(BaseStockDataProvider):
                     self.logger.warning(f"⚠️ [步骤3] 数据库 Token 连接失败: {e}，尝试降级到 .env 配置...")
 
             # 降级到环境变量 Token
-            if env_token:
+            if self._is_valid_token(env_token):
                 try:
                     self.logger.info(f"🔄 [步骤4] 尝试使用 .env 中的 Tushare Token (超时: {test_timeout}秒)...")
                     ts.set_token(env_token)
@@ -165,7 +197,7 @@ class TushareProvider(BaseStockDataProvider):
                     return False
 
             # 两个都没有
-            self.logger.error("❌ [步骤5] Tushare token未配置，请在 Web 后台或 .env 文件中配置 TUSHARE_TOKEN")
+            self.logger.info("Tushare token is not configured; skipping optional provider")
             return False
 
         except Exception as e:
@@ -174,6 +206,10 @@ class TushareProvider(BaseStockDataProvider):
 
     async def connect(self) -> bool:
         """异步连接到Tushare"""
+        if not self._is_enabled():
+            self.logger.info("Tushare disabled or token is not configured; skipping connection test")
+            return False
+
         if not TUSHARE_AVAILABLE:
             self.logger.error("❌ Tushare库不可用")
             return False
@@ -217,7 +253,7 @@ class TushareProvider(BaseStockDataProvider):
                     self.logger.warning(f"⚠️ 数据库 Token 连接失败: {e}，尝试降级到 .env 配置...")
 
             # 降级到环境变量 Token
-            if env_token:
+            if self._is_valid_token(env_token):
                 try:
                     self.logger.info(f"🔄 尝试使用 .env 中的 Tushare Token (超时: {test_timeout}秒)...")
                     ts.set_token(env_token)
@@ -249,7 +285,7 @@ class TushareProvider(BaseStockDataProvider):
                     return False
 
             # 两个都没有
-            self.logger.error("❌ Tushare token未配置，请在 Web 后台或 .env 文件中配置 TUSHARE_TOKEN")
+            self.logger.info("Tushare token is not configured; skipping optional provider")
             return False
 
         except Exception as e:

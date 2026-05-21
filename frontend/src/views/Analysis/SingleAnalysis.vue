@@ -712,7 +712,7 @@ import { useAppStore } from '@/stores/app'
 import { useAuthStore } from '@/stores/auth'
 import { configApi } from '@/api/config'
 import DeepModelSelector from '@/components/DeepModelSelector.vue'
-import { ANALYSTS, convertAnalystNamesToIds } from '@/constants/analysts'
+import { ANALYSTS, convertAnalystNamesToIds, getProviderByModel } from '@/constants/analysts'
 import { marked } from 'marked'
 import { recommendModels } from '@/api/modelCapabilities'
 import { validateStockCode, getStockCodeFormatHelp } from '@/utils/stockValidator'
@@ -767,6 +767,17 @@ const pollingTimer = ref<any>(null)
 // 分析步骤定义（动态生成）
 const analysisSteps = ref<any[]>([])
 
+const getTaskErrorMessage = (status: any): string => {
+  return status?.error_message
+    || status?.error
+    || status?.failed_reason
+    || status?.last_error
+    || status?.message
+    || status?.last_message
+    || status?.detail
+    || '分析过程中发生错误'
+}
+
 // 从后端步骤数据生成前端步骤
 const generateStepsFromBackend = (backendSteps: any[]) => {
   if (!backendSteps || !Array.isArray(backendSteps)) {
@@ -783,8 +794,8 @@ const generateStepsFromBackend = (backendSteps: any[]) => {
 
 // 模型设置
 const modelSettings = ref({
-  quickAnalysisModel: 'qwen-turbo',
-  deepAnalysisModel: 'qwen-max'
+  quickAnalysisModel: 'deepseek-chat',
+  deepAnalysisModel: 'deepseek-chat'
 })
 
 // 可用的模型列表（从配置中获取）
@@ -935,6 +946,11 @@ const submitAnalysis = async () => {
     const analysisDate = analysisForm.analysisDate instanceof Date
       ? analysisForm.analysisDate
       : new Date(analysisForm.analysisDate)
+    const selectedAnalystIds = convertAnalystNamesToIds(analysisForm.selectedAnalysts)
+    const quickModel = modelSettings.value.quickAnalysisModel || 'deepseek-chat'
+    const deepModel = modelSettings.value.deepAnalysisModel || 'deepseek-chat'
+    const llmProvider = getProviderByModel(quickModel)
+    const dataSource = analysisForm.market === 'A股' ? 'akshare' : undefined
 
     const request: SingleAnalysisRequest = {
       symbol: analysisForm.symbol,
@@ -943,12 +959,18 @@ const submitAnalysis = async () => {
         market_type: analysisForm.market,
         analysis_date: analysisDate.toISOString().split('T')[0],
         research_depth: getDepthDescription(analysisForm.researchDepth),
-        selected_analysts: convertAnalystNamesToIds(analysisForm.selectedAnalysts),
+        selected_analysts: selectedAnalystIds,
         include_sentiment: analysisForm.includeSentiment,
         include_risk: analysisForm.includeRisk,
+        enable_sentiment: analysisForm.includeSentiment,
+        enable_risk: analysisForm.includeRisk,
         language: analysisForm.language,
-        quick_analysis_model: modelSettings.value.quickAnalysisModel,
-        deep_analysis_model: modelSettings.value.deepAnalysisModel
+        data_source: dataSource,
+        llm_provider: llmProvider,
+        quick_analysis_model: quickModel,
+        deep_analysis_model: deepModel,
+        quick_model: quickModel,
+        deep_model: deepModel
       }
     }
 
@@ -1113,7 +1135,7 @@ const startPollingTaskStatus = () => {
         progressInfo.value.currentStep = '分析失败'
 
         // 格式化错误消息（保留换行符）
-        const errorMessage = status.error_message || '分析过程中发生错误'
+        const errorMessage = getTaskErrorMessage(status)
         progressInfo.value.message = errorMessage
 
         if (pollingTimer.value) {
@@ -1911,8 +1933,8 @@ const initializeModelSettings = async () => {
     })))
   } catch (error) {
     console.error('加载默认模型配置失败:', error)
-    modelSettings.value.quickAnalysisModel = 'qwen-turbo'
-    modelSettings.value.deepAnalysisModel = 'qwen-max'
+    modelSettings.value.quickAnalysisModel = 'deepseek-chat'
+    modelSettings.value.deepAnalysisModel = 'deepseek-chat'
   }
 }
 
@@ -2016,7 +2038,7 @@ const restoreTaskFromCache = async () => {
       // 任务失败
       analysisStatus.value = 'failed'
       progressInfo.value.currentStep = '分析失败'
-      progressInfo.value.message = status.error_message || '分析过程中发生错误'
+      progressInfo.value.message = getTaskErrorMessage(status)
 
       // 清除缓存
       clearTaskCache()

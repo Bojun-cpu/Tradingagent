@@ -467,7 +467,7 @@ class ConfigService:
                     timeout=30,
                     rate_limit=100,
                     enabled=True,
-                    priority=1,
+                    priority=100,
                     description="AKShare开源金融数据接口"
                 ),
                 DataSourceConfig(
@@ -478,7 +478,7 @@ class ConfigService:
                     timeout=30,
                     rate_limit=200,
                     enabled=False,
-                    priority=2,
+                    priority=10,
                     description="Tushare专业金融数据接口"
                 )
             ],
@@ -1193,6 +1193,16 @@ class ConfigService:
 
             # 根据不同的数据源类型进行测试
             if ds_type == "tushare":
+                tushare_enabled = os.getenv("TUSHARE_ENABLED", "false").strip().lower() in {"true", "1", "yes", "on"}
+                if not tushare_enabled:
+                    logger.info("[TEST] Tushare disabled; skipping optional data source test")
+                    return {
+                        "success": True,
+                        "message": "Tushare 已禁用，跳过可选数据源测试",
+                        "response_time": time.time() - start_time,
+                        "details": {"type": ds_type, "skipped": True}
+                    }
+
                 # 🔥 如果配置中的 API Key 包含 "..."（截断标记），需要验证是否是未修改的原值
                 if api_key and "..." in api_key:
                     logger.info(f"🔍 [TEST] API Key contains '...' (truncated), checking if it matches database value")
@@ -1206,7 +1216,7 @@ class ConfigService:
                                 db_config = ds
                                 break
 
-                    if db_config and db_config.api_key:
+                    if db_config and self._is_valid_api_key(db_config.api_key):
                         # 对数据库中的完整 API Key 进行相同的截断处理
                         truncated_db_key = self._truncate_api_key(db_config.api_key)
                         logger.info(f"🔍 [TEST] Database API Key truncated: {truncated_db_key}")
@@ -1235,7 +1245,7 @@ class ConfigService:
                         # 数据库中没有有效的 API Key，尝试从环境变量获取
                         logger.info(f"⚠️  [TEST] No valid API Key in database, trying environment variable")
                         env_token = os.getenv('TUSHARE_TOKEN')
-                        if env_token:
+                        if self._is_valid_api_key(env_token):
                             api_key = env_token.strip().strip('"').strip("'")
                             used_env_credentials = True
                             logger.info(f"🔑 [TEST] Using TUSHARE_TOKEN from environment (length: {len(api_key)})")
@@ -1261,7 +1271,7 @@ class ConfigService:
                                 db_config = ds
                                 break
 
-                    if db_config and db_config.api_key and "..." not in db_config.api_key:
+                    if db_config and self._is_valid_api_key(db_config.api_key):
                         api_key = db_config.api_key
                         used_db_credentials = True
                         logger.info(f"🔑 [TEST] Using API Key from database (length: {len(api_key)})")
@@ -1269,7 +1279,7 @@ class ConfigService:
                         # 如果数据库中也没有，尝试从环境变量获取
                         logger.info(f"⚠️  [TEST] No valid API Key in database, trying environment variable")
                         env_token = os.getenv('TUSHARE_TOKEN')
-                        if env_token:
+                        if self._is_valid_api_key(env_token):
                             api_key = env_token.strip().strip('"').strip("'")
                             used_env_credentials = True
                             logger.info(f"🔑 [TEST] Using TUSHARE_TOKEN from environment (length: {len(api_key)})")
@@ -1284,6 +1294,15 @@ class ConfigService:
                 else:
                     # API Key 是完整的，直接使用
                     logger.info(f"✅ [TEST] Using complete API Key from config (length: {len(api_key)})")
+
+                if not self._is_valid_api_key(api_key):
+                    logger.info("[TEST] Tushare token is empty or placeholder; skipping optional data source test")
+                    return {
+                        "success": True,
+                        "message": "Tushare Token 未配置，跳过可选数据源测试",
+                        "response_time": time.time() - start_time,
+                        "details": {"type": ds_type, "skipped": True}
+                    }
 
                 # 测试 Tushare API
                 try:

@@ -5,6 +5,7 @@ MongoDB 缓存适配器
 """
 
 import pandas as pd
+import os
 from typing import Optional, Dict, Any, List, Union
 from datetime import datetime, timedelta, timezone
 
@@ -142,6 +143,10 @@ class MongoDBCacheAdapter:
 
                     # 5. 返回数据源类型列表
                     result = [ds.get('type', '').lower() for ds in enabled if ds.get('type')]
+                    if os.getenv("TUSHARE_ENABLED", "false").strip().lower() != "true":
+                        result = [source for source in result if source != "tushare"]
+                    if os.getenv("AKSHARE_ENABLED", "true").strip().lower() == "true" and "akshare" in result:
+                        result = ["akshare"] + [source for source in result if source != "akshare"]
                     if result:
                         logger.info(f"✅ [数据源优先级] {symbol} ({market_category}): {result}")
                         return result
@@ -153,9 +158,11 @@ class MongoDBCacheAdapter:
         except Exception as e:
             logger.error(f"❌ 获取数据源优先级失败: {e}", exc_info=True)
 
-        # 默认顺序：Tushare > AKShare > BaoStock
-        logger.info(f"📊 [数据源优先级] 使用默认顺序: ['tushare', 'akshare', 'baostock']")
-        return ['tushare', 'akshare', 'baostock']
+        default_order = ['akshare', 'baostock']
+        if os.getenv("TUSHARE_ENABLED", "false").strip().lower() == "true":
+            default_order.append('tushare')
+        logger.info(f"📊 [数据源优先级] 使用默认顺序: {default_order}")
+        return default_order
 
     def get_historical_data(self, symbol: str, start_date: str = None, end_date: str = None,
                           period: str = "daily") -> Optional[pd.DataFrame]:

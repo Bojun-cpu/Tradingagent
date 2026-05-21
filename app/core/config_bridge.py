@@ -7,9 +7,137 @@ import os
 import json
 import logging
 from pathlib import Path
+from datetime import datetime
 from typing import Optional
 
 logger = logging.getLogger("app.config_bridge")
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"true", "1", "yes", "on"}
+
+
+def _is_valid_api_key(value: Optional[str]) -> bool:
+    if not value:
+        return False
+
+    value = value.strip()
+    if not value or len(value) <= 10:
+        return False
+
+    lowered = value.lower()
+    if lowered.startswith(("your_", "your-")):
+        return False
+    if lowered.endswith(("_here", "-here")):
+        return False
+    if "..." in value:
+        return False
+
+    return True
+
+
+def _normalize_datasource_config_dict(ds_config: dict) -> tuple[dict, bool]:
+    normalized = dict(ds_config)
+    changed = False
+    ds_type = str(normalized.get("type", "")).lower()
+    ds_name = str(normalized.get("name", "")).lower()
+
+    if ds_type == "akshare" or ds_name == "akshare":
+        if not normalized.get("enabled", True):
+            normalized["enabled"] = True
+            changed = True
+        if normalized.get("priority", 0) < 100:
+            normalized["priority"] = 100
+            changed = True
+
+    if ds_type == "tushare" or ds_name == "tushare":
+        token = normalized.get("api_key") or os.getenv("TUSHARE_TOKEN")
+        should_enable = _env_bool("TUSHARE_ENABLED", False) and _is_valid_api_key(token)
+        if normalized.get("enabled", True) != should_enable:
+            normalized["enabled"] = should_enable
+            changed = True
+        if not should_enable:
+            normalized["api_key"] = ""
+            changed = True
+        if normalized.get("priority", 0) >= 100:
+            normalized["priority"] = 10
+            changed = True
+
+    return normalized, changed
+
+
+def _enforce_akshare_default_datasource() -> bool:
+    """Keep old DB configs from forcing Tushare during A-share analysis."""
+    try:
+        from pymongo import MongoClient
+        from app.core.config import settings
+
+        client = MongoClient(settings.MONGO_URI, serverSelectionTimeoutMS=5000)
+        try:
+            db = client[settings.MONGO_DB]
+            config = db.system_configs.find_one({"is_active": True}, sort=[("version", -1)])
+            if not config:
+                return False
+
+            data_source_configs = config.get("data_source_configs") or []
+            normalized_configs = []
+            changed = False
+            has_akshare = False
+
+            for ds_config in data_source_configs:
+                if not isinstance(ds_config, dict):
+                    normalized_configs.append(ds_config)
+                    continue
+
+                normalized, item_changed = _normalize_datasource_config_dict(ds_config)
+                normalized_configs.append(normalized)
+                changed = changed or item_changed
+
+                ds_type = str(normalized.get("type", "")).lower()
+                ds_name = str(normalized.get("name", "")).lower()
+                if ds_type == "akshare" or ds_name == "akshare":
+                    has_akshare = True
+
+            if not has_akshare:
+                normalized_configs.append({
+                    "name": "AKShare",
+                    "type": "akshare",
+                    "endpoint": "https://akshare.akfamily.xyz",
+                    "timeout": 30,
+                    "rate_limit": 100,
+                    "enabled": True,
+                    "priority": 100,
+                    "description": "AKShare open-source financial data",
+                    "market_categories": ["a_shares"],
+                })
+                changed = True
+
+            updates = {}
+            if config.get("default_data_source") != "AKShare":
+                updates["default_data_source"] = "AKShare"
+                changed = True
+
+            if changed:
+                updates["data_source_configs"] = normalized_configs
+                updates["updated_at"] = datetime.utcnow()
+                db.system_configs.update_one({"_id": config["_id"]}, {"$set": updates})
+                logger.info("Configured AKShare as default A-share data source; Tushare is optional")
+
+            os.environ["DEFAULT_CHINA_DATA_SOURCE"] = "akshare"
+            os.environ["CHINA_STOCK_DATA_SOURCE"] = "akshare"
+            os.environ["AKSHARE_ENABLED"] = "true"
+            if not _env_bool("TUSHARE_ENABLED", False):
+                os.environ["TUSHARE_ENABLED"] = "false"
+
+            return changed
+        finally:
+            client.close()
+    except Exception as e:
+        logger.warning(f"Unable to enforce AKShare datasource defaults: {e}")
+        return False
 
 
 def bridge_config_to_env():
@@ -31,6 +159,8 @@ def bridge_config_to_env():
 
         logger.info("🔧 开始桥接配置到环境变量...")
         bridged_count = 0
+        if _enforce_akshare_default_datasource():
+            bridged_count += 1
 
         # 强制启用 MongoDB 存储（用于 Token 使用统计）
         # 从 .env 文件读取配置，如果未设置则默认启用
@@ -738,4 +868,3 @@ __all__ = [
     'reload_bridged_config',
     'sync_pricing_config_now',
 ]
-

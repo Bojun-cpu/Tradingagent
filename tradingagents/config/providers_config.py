@@ -21,9 +21,14 @@ class DataSourceConfig:
     def _load_configs(self):
         """加载所有数据源配置"""
         # Tushare配置
+        tushare_token = os.getenv("TUSHARE_TOKEN", "").strip()
+        tushare_enabled = (
+            self._get_bool_env("TUSHARE_ENABLED", False)
+            and self._is_valid_api_key(tushare_token)
+        )
         self._configs["tushare"] = {
-            "enabled": self._get_bool_env("TUSHARE_ENABLED", True),
-            "token": os.getenv("TUSHARE_TOKEN", ""),
+            "enabled": tushare_enabled,
+            "token": tushare_token if self._is_valid_api_key(tushare_token) else "",
             "timeout": self._get_int_env("TUSHARE_TIMEOUT", 30),
             "rate_limit": self._get_float_env("TUSHARE_RATE_LIMIT", 0.1),
             "max_retries": self._get_int_env("TUSHARE_MAX_RETRIES", 3),
@@ -99,6 +104,25 @@ class DataSourceConfig:
         """检查提供器是否启用"""
         config = self.get_provider_config(provider_name)
         return config.get("enabled", False)
+
+    def _is_valid_api_key(self, value: str) -> bool:
+        """Return True only for a real, non-placeholder API key."""
+        if not value:
+            return False
+
+        value = value.strip()
+        if not value or len(value) <= 10:
+            return False
+
+        lower_value = value.lower()
+        if lower_value.startswith(("your_", "your-")):
+            return False
+        if lower_value.endswith(("_here", "-here")):
+            return False
+        if "..." in value:
+            return False
+
+        return True
     
     def get_all_enabled_providers(self) -> list:
         """获取所有启用的提供器名称"""
@@ -142,4 +166,3 @@ def get_provider_config(provider_name: str) -> Dict[str, Any]:
     """获取指定提供器配置的便捷函数"""
     config = get_data_source_config()
     return config.get_provider_config(provider_name)
-

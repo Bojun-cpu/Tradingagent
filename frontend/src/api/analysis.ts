@@ -34,6 +34,12 @@ export interface SingleAnalysisRequest {
     language?: string
     quick_analysis_model?: string
     deep_analysis_model?: string
+    data_source?: string
+    llm_provider?: string
+    quick_model?: string
+    deep_model?: string
+    enable_sentiment?: boolean
+    enable_risk?: boolean
   }
 }
 
@@ -476,7 +482,6 @@ export const getStockPlaceholder = (market: string): string => {
   }
   return placeholders[market] ?? '输入股票代码'
 }
-
 
 
 

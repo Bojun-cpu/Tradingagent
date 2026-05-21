@@ -5,6 +5,7 @@
 """
 
 import re
+import os
 from typing import Dict, Tuple, Optional
 from datetime import datetime, timedelta
 
@@ -934,12 +935,18 @@ class StockDataPreparer:
                 return priority_order
             else:
                 logger.warning(f"⚠️ [数据源优先级] MongoDB未启用，使用默认顺序")
-                return ['tushare', 'akshare', 'baostock']
+                default_order = ['akshare', 'baostock']
+                if os.getenv("TUSHARE_ENABLED", "false").strip().lower() == "true":
+                    default_order.append('tushare')
+                return default_order
 
         except Exception as e:
             logger.error(f"❌ [数据源优先级] 获取失败: {e}")
             # 返回默认顺序
-            return ['tushare', 'akshare', 'baostock']
+            default_order = ['akshare', 'baostock']
+            if os.getenv("TUSHARE_ENABLED", "false").strip().lower() == "true":
+                default_order.append('tushare')
+            return default_order
 
     def _prepare_hk_stock_data(self, stock_code: str, period_days: int,
                               analysis_date: str) -> StockDataPreparationResult:

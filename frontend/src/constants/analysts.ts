@@ -68,7 +68,12 @@ export const ANALYST_NAME_TO_ID_MAP: Record<string, string> = {
 
 // 将中文分析师名称转换为英文ID
 export const convertAnalystNamesToIds = (names: string[]): string[] => {
-  return names.map(name => ANALYST_NAME_TO_ID_MAP[name] || name)
+  const validIds = new Set(ANALYSTS.map(analyst => analyst.id))
+  return Array.from(new Set(
+    names
+      .map(name => ANALYST_NAME_TO_ID_MAP[name] || name)
+      .filter(id => validIds.has(id))
+  ))
 }
 
 // 将英文ID转换为中文分析师名称
@@ -112,5 +117,5 @@ export const MODEL_TO_PROVIDER_MAP: Record<string, string> = {
 
 // 根据模型名称获取供应商
 export const getProviderByModel = (modelName: string): string => {
-  return MODEL_TO_PROVIDER_MAP[modelName] || 'dashscope' // 默认使用阿里百炼
+  return MODEL_TO_PROVIDER_MAP[modelName] || 'deepseek'
 }

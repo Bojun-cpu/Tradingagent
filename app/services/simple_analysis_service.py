@@ -6,6 +6,9 @@
 import asyncio
 import uuid
 import logging
+import json
+import os
+import traceback
 from datetime import datetime
 from typing import Dict, Any, Optional, List
 from pathlib import Path
@@ -48,6 +51,128 @@ logger = logging.getLogger("app.services.simple_analysis_service")
 
 # 配置服务实例
 config_service = ConfigService()
+
+VALID_ANALYST_IDS = {"market", "fundamentals", "news", "social"}
+ANALYST_ALIASES = {
+    "market": "market",
+    "market_analyst": "market",
+    "fundamental": "fundamentals",
+    "fundamentals": "fundamentals",
+    "fundamentals_analyst": "fundamentals",
+    "news": "news",
+    "news_analyst": "news",
+    "social": "social",
+    "social_media": "social",
+    "social_media_analyst": "social",
+}
+
+
+def _normalize_bool(value: Any, default: bool = True) -> bool:
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "on"}
+    return bool(value)
+
+
+def _normalize_data_source(value: Optional[str]) -> str:
+    data_source = (value or os.getenv("CHINA_STOCK_DATA_SOURCE") or os.getenv("DEFAULT_CHINA_DATA_SOURCE") or "akshare").strip().lower()
+    if data_source == "tushare" and os.getenv("TUSHARE_ENABLED", "false").strip().lower() != "true":
+        logger.warning("Tushare is disabled; switching A-share data_source to akshare")
+        return "akshare"
+    if data_source not in {"akshare", "baostock", "tushare", "mongodb"}:
+        logger.warning("Unknown A-share data_source=%s; using akshare", data_source)
+        return "akshare"
+    return data_source
+
+
+def _normalize_selected_analysts(analysts: Optional[List[str]], include_sentiment: bool = True) -> List[str]:
+    normalized: List[str] = []
+    for raw in analysts or []:
+        key = str(raw or "").strip().lower()
+        analyst = ANALYST_ALIASES.get(key, key)
+        if analyst not in VALID_ANALYST_IDS:
+            continue
+        if analyst == "social" and not include_sentiment:
+            continue
+        if analyst not in normalized:
+            normalized.append(analyst)
+    return normalized or ["market"]
+
+
+def _normalize_analysis_request(request: SingleAnalysisRequest) -> SingleAnalysisRequest:
+    if request.parameters is None:
+        request.parameters = AnalysisParameters()
+
+    params = request.parameters
+    if getattr(params, "quick_model", None):
+        params.quick_analysis_model = params.quick_model
+    elif getattr(params, "quick_analysis_model", None):
+        params.quick_model = params.quick_analysis_model
+
+    if getattr(params, "deep_model", None):
+        params.deep_analysis_model = params.deep_model
+    elif getattr(params, "deep_analysis_model", None):
+        params.deep_model = params.deep_analysis_model
+
+    if getattr(params, "enable_sentiment", None) is not None:
+        params.include_sentiment = _normalize_bool(params.enable_sentiment, True)
+    params.enable_sentiment = _normalize_bool(params.include_sentiment, True)
+
+    if getattr(params, "enable_risk", None) is not None:
+        params.include_risk = _normalize_bool(params.enable_risk, True)
+    params.enable_risk = _normalize_bool(params.include_risk, True)
+
+    params.data_source = _normalize_data_source(getattr(params, "data_source", None))
+    params.selected_analysts = _normalize_selected_analysts(
+        getattr(params, "selected_analysts", None),
+        include_sentiment=params.include_sentiment,
+    )
+    return request
+
+
+def _analysis_payload_snapshot(task_id: str, user_id: str, request: SingleAnalysisRequest) -> Dict[str, Any]:
+    params = request.parameters or AnalysisParameters()
+    return {
+        "task_id": task_id,
+        "user_id": str(user_id),
+        "stock_code": request.get_symbol(),
+        "market_type": getattr(params, "market_type", None),
+        "data_source": getattr(params, "data_source", None),
+        "llm_provider": getattr(params, "llm_provider", None),
+        "quick_model": getattr(params, "quick_analysis_model", None),
+        "deep_model": getattr(params, "deep_analysis_model", None),
+        "analysts": getattr(params, "selected_analysts", []),
+        "research_depth": getattr(params, "research_depth", None),
+        "enable_sentiment": getattr(params, "include_sentiment", None),
+        "enable_risk": getattr(params, "include_risk", None),
+    }
+
+
+def _record_task_failure(
+    task_id: str,
+    error_message: str,
+    progress_tracker: Optional[RedisProgressTracker] = None,
+    failed_step: str = "analysis_execution",
+    payload: Optional[Dict[str, Any]] = None,
+    exc: Optional[BaseException] = None,
+) -> None:
+    traceback_text = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)) if exc else traceback.format_exc()
+    update = {
+        "status": "failed",
+        "error": error_message,
+        "error_message": error_message,
+        "message": error_message,
+        "last_message": error_message,
+        "failed_step": failed_step,
+        "task_payload": payload or {},
+        "traceback": traceback_text,
+    }
+    if progress_tracker:
+        progress_tracker.update_progress(update)
+        progress_tracker.mark_failed(error_message)
 
 
 async def get_provider_by_model_name(model_name: str) -> str:
@@ -372,7 +497,7 @@ def _get_default_provider_by_model(model_name: str) -> str:
         'chatglm3-6b': 'glm'
     }
 
-    provider = model_provider_map.get(model_name, 'qwen')  # 默认使用阿里百炼
+    provider = model_provider_map.get(model_name, 'deepseek')
     logger.info(f"🔧 使用默认映射: {model_name} -> {provider}")
     return provider
 
@@ -384,6 +509,9 @@ def create_analysis_config(
     deep_model: str,
     llm_provider: str,
     market_type: str = "A股",
+    data_source: str = "akshare",
+    include_sentiment: bool = True,
+    include_risk: bool = True,
     quick_model_config: dict = None,  # 新增：快速模型的完整配置
     deep_model_config: dict = None    # 新增：深度模型的完整配置
 ) -> dict:
@@ -405,6 +533,8 @@ def create_analysis_config(
     """
     # 🔍 [调试] 记录接收到的原始参数
     logger.info(f"🔍 [配置创建] 接收到的research_depth参数: {research_depth} (类型: {type(research_depth).__name__})")
+    data_source = _normalize_data_source(data_source)
+    selected_analysts = _normalize_selected_analysts(selected_analysts, include_sentiment=include_sentiment)
 
     # 数字等级到中文等级的映射
     numeric_to_chinese = {
@@ -525,6 +655,15 @@ def create_analysis_config(
         config["backend_url"] = _get_default_backend_url(llm_provider)
 
         logger.info(f"⚠️  使用回退的 backend_url: {config['backend_url']}")
+
+    if not include_risk:
+        config["max_risk_discuss_rounds"] = 0
+    config["data_source"] = data_source
+    config["default_china_data_source"] = data_source
+    config["include_sentiment"] = include_sentiment
+    config["include_risk"] = include_risk
+    os.environ["DEFAULT_CHINA_DATA_SOURCE"] = data_source
+    os.environ["CHINA_STOCK_DATA_SOURCE"] = data_source
 
     # 添加分析师配置
     config["selected_analysts"] = selected_analysts
@@ -715,6 +854,8 @@ class SimpleAnalysisService:
             stock_code = request.get_symbol()
             if not stock_code:
                 raise ValueError("股票代码不能为空")
+            request = _normalize_analysis_request(request)
+            logger.info("[AnalysisTaskCreate] %s", json.dumps(_analysis_payload_snapshot(task_id, user_id, request), ensure_ascii=False))
 
             logger.info(f"📝 创建分析任务: {task_id} - {stock_code}")
             logger.info(f"🔍 内存管理器实例ID: {id(self.memory_manager)}")
@@ -787,13 +928,16 @@ class SimpleAnalysisService:
         request: SingleAnalysisRequest
     ):
         """在后台执行分析任务"""
+        request = _normalize_analysis_request(request)
         # 🔧 使用 get_symbol() 方法获取股票代码（兼容 symbol 和 stock_code 字段）
         stock_code = request.get_symbol()
+        task_payload = _analysis_payload_snapshot(task_id, user_id, request)
 
         # 添加最外层的异常捕获，确保所有异常都被记录
         try:
             logger.info(f"🎯🎯🎯 [ENTRY] execute_analysis_background 方法被调用: {task_id}")
             logger.info(f"🎯🎯🎯 [ENTRY] user_id={user_id}, stock_code={stock_code}")
+            logger.info("[AnalysisTaskStart] %s", json.dumps(task_payload, ensure_ascii=False))
         except Exception as entry_error:
             print(f"❌❌❌ [CRITICAL] 日志记录失败: {entry_error}")
             import traceback
@@ -875,11 +1019,13 @@ class SimpleAnalysisService:
             def create_progress_tracker():
                 """在线程中创建进度跟踪器"""
                 logger.info(f"📊 [线程] 创建进度跟踪器: {task_id}")
+                params = request.parameters
+                tracker_provider = params.llm_provider or get_provider_by_model_name_sync(params.quick_analysis_model or "deepseek-chat")
                 tracker = RedisProgressTracker(
                     task_id=task_id,
-                    analysts=request.parameters.selected_analysts or ["market", "fundamentals"],
-                    research_depth=request.parameters.research_depth or "标准",
-                    llm_provider="dashscope"
+                    analysts=params.selected_analysts or ["market"],
+                    research_depth=params.research_depth or "标准",
+                    llm_provider=tracker_provider
                 )
                 logger.info(f"✅ [线程] 进度跟踪器创建完成: {task_id}")
                 return tracker
@@ -987,7 +1133,7 @@ class SimpleAnalysisService:
             logger.info(f"✅ 后台分析任务完成: {task_id}")
 
         except Exception as e:
-            logger.error(f"❌ 后台分析任务失败: {task_id} - {e}")
+            logger.exception("[AnalysisTaskFailure] task_id=%s exception_type=%s payload=%s", task_id, type(e).__name__, json.dumps(task_payload, ensure_ascii=False))
 
             # 格式化错误信息为用户友好的提示
             from ..utils.error_formatter import ErrorFormatter
@@ -1012,7 +1158,14 @@ class SimpleAnalysisService:
 
             # 标记进度跟踪器失败
             if progress_tracker:
-                progress_tracker.mark_failed(user_friendly_error)
+                _record_task_failure(
+                    task_id=task_id,
+                    error_message=user_friendly_error,
+                    progress_tracker=progress_tracker,
+                    failed_step="background_task",
+                    payload=task_payload,
+                    exc=e,
+                )
 
             # 更新状态为失败
             await self.memory_manager.update_task_status(
@@ -1205,15 +1358,30 @@ class SimpleAnalysisService:
             # 获取市场类型
             market_type = request.parameters.market_type if request.parameters else "A股"
             logger.info(f"📊 [市场类型] 使用市场类型: {market_type}")
+            params = request.parameters or AnalysisParameters()
+            selected_analysts = _normalize_selected_analysts(params.selected_analysts, include_sentiment=params.include_sentiment)
+            data_source = _normalize_data_source(getattr(params, "data_source", None))
+            task_payload = _analysis_payload_snapshot(task_id, user_id, request)
+            task_payload.update({
+                "data_source": data_source,
+                "llm_provider": quick_provider,
+                "quick_model": quick_model,
+                "deep_model": deep_model,
+                "analysts": selected_analysts,
+            })
+            logger.info("[AnalysisTaskRun] %s", json.dumps(task_payload, ensure_ascii=False))
 
             # 创建分析配置（支持混合模式）
             config = create_analysis_config(
                 research_depth=research_depth,
-                selected_analysts=request.parameters.selected_analysts if request.parameters else ["market", "fundamentals"],
+                selected_analysts=selected_analysts,
                 quick_model=quick_model,
                 deep_model=deep_model,
                 llm_provider=quick_provider,  # 主要使用快速模型的供应商
-                market_type=market_type  # 使用前端传递的市场类型
+                market_type=market_type,  # 使用前端传递的市场类型
+                data_source=data_source,
+                include_sentiment=params.include_sentiment,
+                include_risk=params.include_risk,
             )
 
             # 🔧 添加混合模式配置
@@ -1277,7 +1445,8 @@ class SimpleAnalysisService:
                         return
 
                     # 分析师阶段 - 根据选择的分析师数量动态调整
-                    analysts = request.parameters.selected_analysts if request.parameters else ["market", "fundamentals"]
+                    params = request.parameters or AnalysisParameters()
+                    analysts = params.selected_analysts or ["market"]
 
                     # 模拟分析师执行
                     for i, analyst in enumerate(analysts):
@@ -1325,17 +1494,18 @@ class SimpleAnalysisService:
                     progress_tracker.update_progress("💼 交易员制定策略")
 
                     # 风险管理阶段
-                    time.sleep(8)
-                    progress_tracker.update_progress("🔥 激进风险评估")
+                    if params.include_risk:
+                        time.sleep(8)
+                        progress_tracker.update_progress("🔥 激进风险评估")
 
-                    time.sleep(6)
-                    progress_tracker.update_progress("🛡️ 保守风险评估")
+                        time.sleep(6)
+                        progress_tracker.update_progress("🛡️ 保守风险评估")
 
-                    time.sleep(6)
-                    progress_tracker.update_progress("⚖️ 中性风险评估")
+                        time.sleep(6)
+                        progress_tracker.update_progress("⚖️ 中性风险评估")
 
-                    time.sleep(8)
-                    progress_tracker.update_progress("🎯 风险经理制定策略")
+                        time.sleep(8)
+                        progress_tracker.update_progress("🎯 风险经理制定策略")
 
                     # 最终阶段
                     time.sleep(5)
@@ -1794,7 +1964,8 @@ class SimpleAnalysisService:
             return result
 
         except Exception as e:
-            logger.error(f"❌ [线程池] 分析执行失败: {task_id} - {e}")
+            task_payload = _analysis_payload_snapshot(task_id, user_id, request)
+            logger.exception("[AnalysisTaskFailure] task_id=%s exception_type=%s payload=%s", task_id, type(e).__name__, json.dumps(task_payload, ensure_ascii=False))
 
             # 格式化错误信息为用户友好的提示
             from ..utils.error_formatter import ErrorFormatter
@@ -1815,6 +1986,14 @@ class SimpleAnalysisService:
                 f"{formatted_error['title']}\n\n"
                 f"{formatted_error['message']}\n\n"
                 f"💡 {formatted_error['suggestion']}"
+            )
+            _record_task_failure(
+                task_id=task_id,
+                error_message=user_friendly_error,
+                progress_tracker=progress_tracker,
+                failed_step="analysis_execution",
+                payload=task_payload,
+                exc=e,
             )
 
             # 抛出包含友好错误信息的异常
@@ -1874,6 +2053,9 @@ class SimpleAnalysisService:
                     'current_step_name': current_step_name,  # 步骤名称
                     'current_step_description': current_step_description,  # 步骤描述
                     'message': redis_progress.get('last_message', result.get('message', '')),
+                    'error': redis_progress.get('error', result.get('error')),
+                    'error_message': redis_progress.get('error_message') or redis_progress.get('failed_reason') or result.get('error_message'),
+                    'failed_step': redis_progress.get('failed_step', result.get('failed_step')),
                     'elapsed_time': redis_progress.get('elapsed_time', 0),
                     'remaining_time': redis_progress.get('remaining_time', 0),
                     'estimated_total_time': redis_progress.get('estimated_total_time', result.get('estimated_duration', 300)),  # 🔧 修复：使用Redis中的预估总时长
@@ -2332,6 +2514,10 @@ class SimpleAnalysisService:
                 update_data["completed_at"] = datetime.utcnow()
             elif status == AnalysisStatus.FAILED:
                 update_data["last_error"] = error_message
+                update_data["error"] = error_message
+                update_data["error_message"] = error_message
+                update_data["message"] = error_message
+                update_data["failed_step"] = "analysis_execution"
                 update_data["completed_at"] = datetime.utcnow()
 
             await db.analysis_tasks.update_one(

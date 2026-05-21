@@ -442,6 +442,15 @@ class RedisProgressTracker:
             self.progress_data['status'] = 'failed'
             self.progress_data['failed'] = True
             self.progress_data['failed_reason'] = reason
+            self.progress_data['error'] = reason
+            self.progress_data['error_message'] = reason
+            self.progress_data['message'] = reason
+            self.progress_data['last_message'] = reason
+            self.progress_data['failed_step'] = (
+                self.progress_data.get('failed_step')
+                or self.progress_data.get('current_step_name')
+                or self.progress_data.get('current_step')
+            )
             self.progress_data['completed_time'] = time.time()
             for step in self.analysis_steps:
                 if step.status not in ('completed', 'failed'):
@@ -455,7 +464,8 @@ class RedisProgressTracker:
 
     def to_dict(self) -> Dict[str, Any]:
         try:
-            return {
+            data = dict(self.progress_data)
+            data.update({
                 'task_id': self.task_id,
                 'analysts': self.analysts,
                 'research_depth': self.research_depth,
@@ -466,9 +476,11 @@ class RedisProgressTracker:
                 'remaining_time': self.progress_data.get('remaining_time', 0),
                 'estimated_total_time': self.progress_data.get('estimated_total_time', 0),
                 'progress_percentage': self.progress_data.get('progress_percentage', 0),
+                'progress': self.progress_data.get('progress_percentage', 0),
                 'status': self.progress_data.get('status', 'pending'),
                 'current_step': self.progress_data.get('current_step')
-            }
+            })
+            return safe_serialize(data)
         except Exception as e:
             logger.error(f"[RedisProgress] to_dict failed: {self.task_id} - {e}")
             return self.progress_data
